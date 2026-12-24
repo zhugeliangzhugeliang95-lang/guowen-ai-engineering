@@ -1,0 +1,140 @@
+/* The interactive works and the handover page share their styles with the offline copies.
+   Only the website puts them on paper, so those changes live here. */
+/* studio: a form printed in one ink. The drawing keeps the colours it was drawn in. */
+.studio{--stroke:#1b1d5533;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:0}
+.studio button{border-radius:0}
+.studio button:hover{background:#1b1d5510}
+.studio :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.studio .st-bar{padding:0;background:#fff;border-bottom:1.5px solid var(--ink);gap:0;align-items:stretch}
+.studio .st-presets{gap:0;align-items:stretch;flex-wrap:nowrap}
+.studio .st-presets button{min-height:56px;padding:10px clamp(16px,1.9vw,30px);border:0;border-right:1px solid var(--stroke);font:600 1rem/1.35 var(--face);color:var(--ink)}
+.studio .st-presets button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.studio .st-bar [data-st-reset]{color:var(--pen);font-size:.95rem;padding-inline:clamp(14px,1.75vw,28px)}
+.studio .st-inner{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
+.st-canvas{background:#fff}
+.st-view{background:#fff}
+.st-invalid{color:#9a4a00}
+.st-view .gw-tap:is(:hover,:focus-visible){outline-color:var(--pen)}
+.st-hint,.st-limit{color:var(--muted)}
+/* When the controls are taller than the drawing, the line of advice takes up the difference, not an empty band. */
+.studio .st-view{flex:none}
+.studio .st-hint{flex:1;border-top:1px solid var(--stroke);font-size:.94rem}
+.studio .st-hint button{color:var(--pen);font-weight:600;font-size:.94rem;min-height:44px}
+.studio .st-view.st-zoomed{scrollbar-color:var(--pen) #dfe2ee}
+.st-tools{background:#fff;border-top:1px solid var(--stroke)}
+.studio .st-tools{gap:0;padding:0}
+.studio .st-tools button{flex:1;color:var(--ink);font-weight:600;font-size:.95rem}
+.studio .st-tools button+button{border-left:1px solid var(--stroke)}
+.studio .st-aside{border-left:1px solid var(--stroke);display:flex;flex-direction:column}
+.studio [data-st-report]{min-height:8.4em}
+.studio [data-st-report] strong{color:var(--ink);font:700 clamp(1.4rem,1.9vw,2rem)/1.32 var(--face);letter-spacing:0}
+[data-status=check] [data-st-report] strong,[data-status=invalid] [data-st-report] strong,.studio .st-err{color:#b0340c}
+.studio [data-st-report] p{color:var(--muted);font-size:1rem}
+.studio .st-field label{color:var(--muted);font-size:.94rem}
+.st-field output{color:var(--pen);font-family:var(--face)}
+.studio .st-field :is(select,input,textarea){color:var(--ink);color-scheme:light;background-color:#fff;border:1.5px solid #1b1d558c;border-radius:0;min-height:48px}
+.studio .st-field :is(select,input,textarea):hover{border-color:var(--ink)}
+.studio .st-field select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%231b1d55' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-position:right 11px center;background-repeat:no-repeat;background-size:16px}
+.studio .st-field [aria-invalid]{border-color:#b0340c;box-shadow:inset 0 0 0 1px #b0340c}
+.studio .st-field input[type=range]{appearance:none;border:0;min-height:44px;height:44px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+.studio .st-field input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:30px;border:0;border-radius:2px;background:var(--pen)}
+.studio .st-field input[type=range]::-moz-range-thumb{width:22px;height:30px;border:0;border-radius:2px;background:var(--pen)}
+.studio .st-field input[type=range]:focus-visible{outline:3px solid var(--pen)}
+.studio .st-spec{border-top:1.5px solid var(--ink)}
+.st-spec>div span,.st-exports>div:first-child span{color:var(--muted)}
+.studio .st-spec>div b,.studio .st-exports strong{color:var(--ink);font-family:var(--face);font-weight:600}
+.studio .st-spec>div b{font-size:1.08rem}
+.studio .st-exports{background:#fff}
+.studio .st-exports button{border:1.5px solid var(--ink);color:var(--ink);font-family:var(--face);font-weight:600;min-height:46px;border-radius:4px}
+.studio .st-exports button:hover{background:var(--ink);color:#fff}
+.studio .st-exports button[data-export="0"]{background:var(--pen);color:#fff;border-color:var(--pen)}
+.studio .st-exports button[data-export="0"]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.studio .st-exports button span{font-size:.8125rem;opacity:1}
+.st-limit{background:#fff;border-top:1px solid #1b1d5533}
+.st-proof>p{color:var(--muted)}
+.st-proof a{color:var(--pen)}
+.st-proof small{color:var(--muted)}
+.st-method>p,.st-method li p{color:var(--muted)}
+.st-method li{border-top:1px solid #1b1d5533}
+.st-method li b{color:var(--ink)}
+/* studio-web: the website works were already on white and keep their own brand colours. */
+.st-swatch i{border:1px solid #1b1d5540}
+@media(max-width:995px){.studio .st-inner{grid-template-columns:1fr}.studio .st-aside{border-left:0;border-top:1px solid var(--stroke)}.studio [data-st-report]{min-height:0}}
+@media(max-width:680px){
+ .studio .st-bar{padding:0}
+ .studio .st-presets{gap:0}
+ .studio .st-presets button{padding:8px 6px;font-size:.94rem;border-right:1px solid var(--stroke)}
+ .studio .st-presets button:last-child{border-right:0}
+ .studio .st-exports{display:block}
+ .studio .st-exports>div:last-child{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+ .studio .st-exports button{text-align:center;padding-inline:6px;white-space:nowrap}
+ .studio .st-spec>div+div{border-top:1px solid var(--stroke)!important}
+ .studio .st-spec>div{padding:11px 0}
+ .studio .st-spec{padding-block:3px}
+}
+@media print{
+ body.st-printing{color:var(--ink)!important}
+ body .st-printout{background:#fff;color:var(--ink)}
+ .st-printout .st-view{background:#fff}.st-printout dl>div{border-top:1px solid #1b1d5533}
+}
+/* Engineering plates are drawn light on dark in the offline programs. Here they are ink on paper. */
+.plate{background:#fff}
+.plate :is([fill="#f5f7f7"]){fill:#1b1d55}.plate [stroke="#f5f7f7"]{stroke:#1b1d55}
+.plate [fill="#aec4e2"]{fill:#5b5e97}.plate [stroke="#aec4e2"]{stroke:#5b5e97}
+.plate [fill="#50698b"]{fill:#9a9cc4}.plate :is([stroke="#50698b"],[stroke="#345465"],[stroke="#75828d"]){stroke:#1b1d5552}
+.plate [fill="#0d192a"]{fill:#fff}.plate [stroke="#0d192a"]{stroke:#fff}
+.plate :is([fill="#54c8ff"],[fill="#74d3ff"],[fill="#94bbff"]){fill:#2340d9}.plate :is([stroke="#54c8ff"],[stroke="#94bbff"]){stroke:#2340d9}
+.plate :is([fill="#6ee0be"],[fill="#3caa95"]){fill:#0b6b4d}.plate [stroke="#6ee0be"]{stroke:#0b6b4d}
+.plate :is([fill="#172a44"],[fill="#15242f"],[fill="#24323d"],[fill="#24313a"],[fill="#21313b"],[fill="#1e3440"],[fill="#183446"],[fill="#283742"],[fill="#303c47"]){fill:#eceef5}
+.plate :is([fill="#30414d"],[fill="#33414d"],[fill="#34414a"],[fill="#323d43"],[fill="#364049"],[fill="#38424a"],[fill="#394650"],[fill="#4d5960"]){fill:#dcdfec}
+.plate :is([fill="#1351b4"],[fill="#6b93bb"]){fill:#bdd7f4}
+.plate :is([fill="#1c413c"],[fill="#215047"],[fill="#245e54"],[fill="#206453"]){fill:#bfe3c7}
+.plate :is([fill="#5a2b1d"],[fill="#6a3525"],[fill="#773825"],[fill="#533122"]){fill:#f9de7c}
+.plate :is([fill="#77818b"],[fill="#aab6be"]){fill:#b9bcd6}
+/* intake */
+.gw-handoff{--gh-rule:var(--edge);--gh-blue:var(--pen);--gh-light:var(--muted);color:var(--ink)}
+.gw-handoff a:hover,.gw-handoff button[data-gh-return]:hover{color:var(--ink)}
+.gh-steps button{color:var(--muted)}
+.gh-steps em{color:var(--muted)}
+.gh-steps button[aria-pressed=true]{color:var(--ink)}
+.gh-steps button[aria-pressed=false]:hover{color:var(--ink);background:#fff}
+.gh-compare{background-color:#fff;border:1px solid #1b1d5540}
+.gh-files>span{background:var(--pen);border:4px solid #1b1d5540;color:#fff}
+.gh-page{background:#fff;box-shadow:0 12px 24px #1b1d552a}
+.gh-n{color:var(--ink)}
+.gh-page p.gh-size,.gh-page p,.gh-fig span{color:var(--muted)}
+.gh-fig strong{color:var(--pen)}
+.gh-page p.gh-size{border-top:1px solid #1b1d5533;color:var(--pen)}
+.gh-page button{color:var(--pen)}
+.gh-page button:hover{color:var(--ink)}
+.gh-page button:focus-visible,.gh-reader button:focus-visible{outline-color:#1b1d5540}
+.gh-eval{border-top:1px solid #1b1d5540;background:#fff}
+.gh-eval strong{color:var(--pen)}
+.gh-eval small{color:var(--muted)}
+.gh-routes>div{border-left:1px solid #1b1d5540}
+.gh-routes>div:before{background:var(--pen);box-shadow:0 0 0 5px #1b1d553d}
+.gh-table thead th{color:var(--pen)}
+.gh-table td b{color:var(--ink)}
+.gh-table td span{color:var(--muted)}
+.gh-table tr:last-child td b,.gh-table tbody tr:last-child th{color:var(--pen)}
+.gh-table tbody tr:last-child :is(th,td){border-bottom-color:var(--pen)}
+.gw-handoff p.gh-foot{color:var(--muted)}
+.gh-downloads button{border-top:1px solid #1b1d5540;border-bottom:1px solid #1b1d5540;color:var(--ink)}
+.gh-downloads span{color:var(--pen)}
+.gh-downloads button:hover{background:#fff}
+.gh-end :is(a,button).gh-cta{color:#fff;background:var(--pen)}
+.gh-end .gh-cta:hover{background:#fff;color:var(--ink)}
+.gw-handoff .gh-reader{background:#fff;color:var(--ink)}
+.gh-reader::backdrop{background:var(--desk)}
+.gh-head{border-bottom:1px solid #1b1d5533;color:var(--ink)}
+.gh-head button{color:var(--pen)}
+.gh-head button[data-gh-close]{color:var(--ink);background:#fff}
+.gh-view{background:#fff}
+.gh-entry{border-top:1px solid #1b1d5540}
+.gh-entry p{color:var(--muted)}
+.gh-visual img{border:1px solid #1b1d5540}
+
+
+#data .gh-proof-link,.report-next .gh-scope-help{color:var(--ice,var(--pen))}
+@media(max-width:700px){.studio button,.studio :is(select,input:not([type=range],[type=checkbox],[type=radio])){min-height:44px}}
+@media(max-width:350px){.studio [data-preset]{font-size:.875rem;padding-inline:4px}}

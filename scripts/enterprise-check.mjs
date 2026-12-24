@@ -24,7 +24,7 @@ assert.equal(offers.length,5)
 assert.equal(new Set(featured).size,6)
 assert.equal((app.match(/class="impact"/g)||[]).length,6)
 assert.equal((app.match(/class="offer-chapter"/g)||[]).length,5)
-for(const item of ['Engineering the AI-Native Enterprise','重新构建','企业的工作方式','免费测算企业 AI 改造方案','浏览 40+ 行业落地案例','72 小时'])assert(app.includes(item),item)
+for(const item of ['一张单','只写一次','从您的一张旧单做起','免费测算企业 AI 改造方案','浏览 40+ 行业落地案例','72 小时'])assert(app.includes(item),item)
 for(const o of offers){
  const content=solutions(new URLSearchParams({solution:o.id})).html
  for(const field of [o.name,o.scope,o.accept,o.limit,...o.items])assert(content.includes(field),field)

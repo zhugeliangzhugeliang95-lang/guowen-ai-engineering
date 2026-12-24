@@ -154,7 +154,7 @@ export async function makePacket(c,load){
 <section class="light"><div class="wrap proof">
  <div><small>样本运行结果</small><h2>${esc(a.result)}</h2><p>${esc(a.body)}</p>
   <div class="stats">${[['输入记录',run.all.length+' 条'],['待处理',run.blocked+' 条'],['明细行',doc.rows.length+' 行']].map(card).join('')}</div>
-  <div class="cta"><button class="accent" data-preview="report">查看${doc.name}</button>
+  <div class="cta"><button class="accent" data-preview="report">查看${/^\w/.test(doc.name)?' ':''}${doc.name}</button>
   <a href="data:text/html;base64,${report}" id="report" download="${doc.name}.html">下载明细</a></div></div>
  <figure><img src="data:image/webp;base64,${screen}" alt="${m.title}运行截图"><figcaption>国文信息科技　/　${m.title}　/　虚构示例</figcaption></figure>
  </div>

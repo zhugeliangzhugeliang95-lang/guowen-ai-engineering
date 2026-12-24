@@ -1,4 +1,4 @@
-import {$,$$,icon,label,esc,saveText} from './common.js'
+import {$,$$,icon,esc,saveText} from './common.js'
 import {currentRef} from './lead.js'
 const fields=[
  ['volume','每月处理量','笔',1000000,1],['share','预计采用比例','%',100,.1],
@@ -36,38 +36,39 @@ function outcome(r){
 }
 const textFor=(r,caseText)=>['国文信息科技　/　试点投入测算',caseText,'本地情景测算。所有数值均为假设，非报价或客户实绩。','',...fields.map(([k,t,u])=>t+'　'+number(r.v[k])+' '+u),'','每月工时差 = 月处理量 × 采用比例 ×（原流程分钟数 − 试用后分钟数）÷ 60','月度差额 = 每月工时差 × 工时成本 − 每月维护与用量','理论回收期 = 一次性投入 ÷ 正数月度差额','','按当前采用比例',...rows(r.main).map(a=>a.join('　')),'','采用比例减半',...rows(r.low).map(a=>a.join('　')),'',r.hint,'释放的工时只有被重新利用，才可能兑现为价值。测算未计资金时间价值、税费和其他收益。'].join('\n')
 const rows=r=>[['工时差',number(r.hours)+' 小时'],['工时折算',money(r.capacity)],['月度差额',money(r.net)],['理论回收期',outcome(r)]]
-export function budget(state,expanded){
- const source=currentRef(state)
- const initial=presets.get(source?.code)||defaults
- return `<section class="section investment" id="budget">
-  <div class="heading"><div>${label('ESTIMATE','投入评估')}<h2>先把复核时间也算进去。</h2></div>
-  <p>把实施、培训和内部投入计入一次性费用，维护、算力和模型用量按月计算。所有输入和结果只留在本页，不随预约提交。</p></div>
-  <details class="economy" ${expanded?'open':''}><summary>试算投入和回收期${icon('plus',22)}</summary>
-   <div class="economy-sheet">
-    <form data-cost>
-     <h3>${esc(source?.name||'单流程试点')}</h3>
-     <p>${presets.has(source?.code)?'已带入案例中的工作量与时间，':'初始数据为演示假设，'}请改成自己的数据。两列用时都应包含经办、复核和返工。</p>
-     <div class="budget-data">${fields.map(([k,t,u,max,step])=>`<label><span>${t}（${u}）</span><input name="${k}" type="number" inputmode="${step===1?'numeric':'decimal'}" required min="0" step="${step}" max="${max}" value="${initial[k]}"></label>`).join('')}</div>
-     <div class="link-group"><button type="button" data-cost-default>载入示例</button><button type="button" data-cost-clear>清空</button></div></form>
-    <div class="cost-summary"><div class="cost-live" aria-live="polite"></div><button data-cost-out class="btn dark thin">${icon('save',16)}保存本次测算</button>
-     <details><summary>计算方法与限制</summary><p>每月工时差 = 月处理量 × 采用比例 × 每笔节省分钟数 ÷ 60。负数表示增加用时。</p><p>月度差额 = 工时差 × 每工时成本 − 每月费用。差额大于零时，用一次性投入除以该差额估算回收月数。</p><p>释放的工时需要被重新使用，才可能产生价值。此表未计资金时间价值、税费与其他收益。结果不等于实际现金节省，也不构成报价。</p></details>
-    </div>
-   </div></details>
- </section>`
+const groups=[['一个月做多少',['volume','share']],['每笔几分钟',['before','after']],['花多少钱',['labor','setup','running']]]
+export function budget(state){
+ const source=currentRef(state),carried=presets.has(source?.code),initial=presets.get(source?.code)||defaults
+ const entry=k=>{const [,t,u,max,step]=fields.find(f=>f[0]===k);return `<label class="cell${k==='labor'?' is-wide':''}"><span>${t}<i>（${u}）</i></span><input name="${k}" type="number" inputmode="${step===1?'numeric':'decimal'}" required min="0" step="${step}" max="${max}" value="${initial[k]}"></label>`}
+ return `<section class="deliver-part" id="budget"><div class="part-head"><h2><span>先把复核时间</span><span>也算进去</span></h2><p>把实施、培训和内部投入计入一次性费用，维护、算力和模型用量按月计算。所有输入和结果只留在本页，不随预约提交。</p></div>
+  <div class="budget-desk"><form data-cost><p>${source?'按「'+esc(source.name.replaceAll(' · ','，'))+'」试算。':''}${carried?'已带入案例中的工作量与时间，':'初始数据为演示假设，'}请改成自己的数据。两次用时都应包含经办、复核和返工。</p>
+   ${groups.map(([t,ks])=>`<h3>${t}</h3><div class="cells">${ks.map(entry).join('')}</div>`).join('')}
+   <div class="link-group"><button type="button" class="inline" data-cost-default>载入示例</button><button type="button" class="inline" data-cost-clear>清空</button></div></form>
+  <div class="slip ply-1 cost-slip"><div class="cost-live" aria-live="polite"></div>
+   <button type="button" data-cost-out class="btn ghost">${icon('save',16)}保存本次测算</button>
+   <details><summary>计算方法与限制</summary><p>每月工时差 = 月处理量 × 采用比例 × 每笔节省分钟数 ÷ 60。负数表示增加用时。</p><p>月度差额 = 工时差 × 每工时成本 − 每月费用。差额大于零时，用一次性投入除以该差额估算回收月数。</p><p>释放的工时需要被重新使用，才可能产生价值。此表未计资金时间价值、税费与其他收益。结果不等于实际现金节省，也不构成报价。</p></details>
+  </div></div></section>`
 }
 export function bindBudget(state){
  const form=$('[data-cost]')
  if(!form)return
  const output=$('.cost-live'),save=$('[data-cost-out]')
+ let shown=''
  const refresh=()=>{
    const r=compute(Object.fromEntries(new FormData(form)))
-   for(const f of $$('input',form))f.setAttribute('aria-invalid',String(f.name===r.invalid))
+   for(const f of $$('input',form)){
+    const bad=f.name===r.invalid,box=f.closest('.cell')
+    f.setAttribute('aria-invalid',String(bad));$('.cell-error',box)?.remove()
+    if(bad)box.insertAdjacentHTML('beforeend','<em class="cell-error">'+esc(r.reason)+'</em>')
+   }
    save.disabled=!!r.invalid
-   if(r.invalid){output.innerHTML=`<h3>待补充数据</h3><p>${r.reason}</p>`;return}
-   const a=rows(r.main),b=rows(r.low)
-   output.innerHTML=`<h3>按月比较</h3><div class="cost-row"><b>采用比例</b><b>${number(r.v.share)}%</b><b>${number(r.v.share/2)}%</b></div>
-    ${a.map(([t,v],i)=>`<div class="cost-row"><span>${t}</span><b>${v}</b><b>${b[i][1]}</b></div>`).join('')}
-    <p>${r.hint}</p><p>工时折算值未必转化为现金节省。</p>`
+   if(r.invalid){shown='';output.innerHTML=`<h3>理论回收期</h3><p class="cost-key is-empty">待补充</p><p>填好标出的那一格，这里会重新计算。</p>`;return}
+   const a=rows(r.main),b=rows(r.low),key=outcome(r.main)
+   output.innerHTML=`<h3>理论回收期</h3><p class="cost-key${shown&&shown!==key?' is-written':''}">${key.replace(/[\d.,]+/,'<b>$&</b>')}</p><p>${r.hint}</p>
+    <table><thead><tr><th scope="col">采用比例</th><th scope="col">${number(r.v.share)}%</th><th scope="col">${number(r.v.share/2)}%</th></tr></thead>
+    <tbody>${a.map(([t,v],i)=>`<tr><th scope="row">${i<2?'每月<wbr>'+t:t.replace('回收期','<wbr>回收期')}</th><td>${v}</td><td>${b[i][1]}</td></tr>`).join('')}</tbody></table>
+    <p class="cost-note">工时折算值未必转化为现金节省。</p>`
+   shown=key
    save.onclick=()=>saveText('国文信息科技-试点投入测算.txt',textFor(r,currentRef(state)?.name||'单流程试点'))
  }
  form.addEventListener('input',refresh);form.onsubmit=e=>e.preventDefault()

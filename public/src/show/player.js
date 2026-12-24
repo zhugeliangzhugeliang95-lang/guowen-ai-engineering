@@ -4,8 +4,8 @@ import {clamp,mix,ramp} from './ease.js'
 import {defs,esc} from './paint.js'
 // Everything that matters in a scene stays inside one of these two areas, in drawing units.
 const WIDE=[1120,520],TALL=[640,700]
-const font="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
-const hand=`<div class="show-hand"><i></i><svg width="30" height="38" viewBox="-2 -2 30 38"><path d="M0 0V31L8 24L13.5 36.5L19.5 33.8L14 21.8L24.500 21Z" fill="#fff" stroke="#0a1a2d" stroke-width="2" stroke-linejoin="round"/></svg></div>`
+const font="Guowen, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+const hand=`<div class="show-hand"><i></i><svg width="30" height="38" viewBox="-2 -2 30 38"><path d="M0 0V31L8 24L13.5 36.5L19.5 33.8L14 21.8L24.500 21Z" fill="#fff" stroke="#1b1d55" stroke-width="2" stroke-linejoin="round"/></svg></div>`
 // Two layers can hold two works at once, and their drawings reuse ids.
 const own=(html,mark)=>html.replace(/\bid="/g,'id="'+mark).replace(/url\(#/g,'url(#'+mark).replace(/href="#/g,'href="#'+mark)
 // Captions break after punctuation, never in the middle of a word.
@@ -129,7 +129,10 @@ export function mountPlayer(root,films,{start=0,keys=false,onScene=()=>{},onMove
   if(at>=0)marks[at].removeAttribute('aria-current')
   at=i;film=next;line=-1;t=playing?0:film.poster;fresh=!playing;last=performance.now()
   front^=1
-  onScene(film,i)
+  // The heading waits until the old sheet has cleared it.
+  const tell=()=>{if(!dead&&mine===ticket)onScene(next,i)}
+  next.ply&&!first&&!media.matches&&back>0?setTimeout(tell,300):tell()
+  layers[front].style.background=film.ply||''
   screens[front].dress(film,...areas());paint()
   marks[i].setAttribute('aria-current','true')
   follow(first)
@@ -143,6 +146,13 @@ export function mountPlayer(root,films,{start=0,keys=false,onScene=()=>{},onMove
   for(const n of layers)for(const x of n.getAnimations())x.cancel()
   a.style.zIndex=0;b.style.zIndex=1
   if(first||media.matches){a.innerHTML='';b.animate([{opacity:0},{opacity:1}],{duration:media.matches?1:500});return}
+  // Abilities sit on the sheets of one pad. Going on tears the top sheet off, going back lays it down.
+  if(film.ply){
+   const away={transform:'translate(-9%,-122%) rotate(-9deg)'},on={transform:'none'},pull={duration:760,easing:'cubic-bezier(.58,.02,.3,1)'}
+   if(dir>0){a.style.zIndex=2;a.animate([on,away],{...pull,fill:'forwards'}).finished.then(()=>{a.innerHTML='';a.style.background=''},()=>{})}
+   else b.animate([away,on],pull).finished.then(()=>{a.innerHTML='';a.style.background=''},()=>{})
+   return
+  }
   const far=film.prepare?58:3,duration=film.prepare?680:460
   a.animate([{opacity:1,transform:'none'},{opacity:film.prepare?.2:0,transform:`translateX(${-dir*far}%)`}],{duration,easing:soft,fill:'forwards'}).finished.then(()=>{a.innerHTML=''},()=>{})
   b.animate([{opacity:0,transform:`translateX(${dir*far}%)`},{opacity:1,transform:'none'}],{duration,easing:soft})

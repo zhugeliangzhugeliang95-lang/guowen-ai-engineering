@@ -1,0 +1,192 @@
+/* A desk, a pad of five-part slips, one ink. Sheets carry colour, the desk stays quiet. */
+@font-face{font-family:Guowen;src:url(../assets/fonts/guowen-medium.woff2) format("woff2");font-weight:100 560;font-display:swap}
+@font-face{font-family:Guowen;src:url(../assets/fonts/guowen-bold.woff2) format("woff2");font-weight:561 900;font-display:swap}
+/* Characters beyond the homepage and the films. Fetched only by pages that use them. */
+@font-face{font-family:Guowen;src:url(../assets/fonts/guowen-medium-more.woff2) format("woff2");font-weight:100 560;font-display:swap;unicode-range:U+A5,U+A9,U+B0-B3,U+D8,U+E0-E1,U+E4,U+E9,U+ED,U+F7,U+FC,U+10D,U+159,U+394,U+3A9,U+3BC,U+3C0,U+418,U+430,U+432,U+43D,U+2022,U+2103,U+2192-2193,U+2212,U+2248,U+2260,U+2500,U+25CB,U+25CF,U+3014-3015,U+33A1,U+4E14,U+4E16,U+4E19,U+4E25,U+4E34,U+4E39,U+4E3D-4E3E,U+4E4E,U+4E50,U+4E58-4E59,U+4E5D,U+4E70,U+4E89,U+4EAB-4EAC,U+4EAE,U+4EB2,U+4EBF,U+4EE4,U+4EEA,U+4F17,U+4F19,U+4F34,U+4F3C,U+4F46,U+4F50,U+4F5B,U+4F73,U+4FA7,U+4FC3-4FC4,U+4FD7,U+4FEF,U+500D,U+5012,U+501F,U+5047,U+5085,U+50A8,U+50AC,U+50CF,U+513F,U+514B,U+5151,U+5170,U+5174,U+517B-517C,U+51A0,U+51B0,U+51C0,U+51CF,U+51D1,U+51DD,U+51E1,U+51EF,U+51F8-51F9,U+51FD,U+520A,U+521B,U+5229,U+523A,U+524A,U+5256,U+5265,U+5267,U+526A,U+52B2,U+52BF,U+52C9,U+52D8,U+52E4,U+52FA,U+5317,U+533F,U+5347,U+534E-534F,U+5353,U+5356-5357,U+535A,U+5360,U+5367,U+536B,U+5378,U+5385,U+538B,U+53A8,U+53C9,U+53D9,U+53EB-53EC,U+5403,U+540A,U+5410,U+541E,U+5427,U+542C,U+5438,U+543B,U+5448,U+5462,U+54D1,U+54E5,U+551B,U+552F,U+5564,U+56ED,U+56F0,U+5706,U+571F,U+5733,U+574A,U+574F-5750,U+575A,U+5761,U+57AB,U+57FA,U+5821,U+5851,U+5854,U+585E,U+58A8,U+58C1,U+58EB,U+58F0,U+58F3,U+592A,U+594F,U+5956,U+5965,U+59A5,U+59D4,U+5A92,U+5B63-5B64,U+5B66,U+5B81,U+5B85,U+5B87,U+5B89,U+5B98,U+5B9C-5B9D,U+5BA3-5BA4,U+5BB3,U+5BCC,U+5BFB,U+5C0A,U+5C14,U+5C1A,U+5C1D,U+5C24,U+5C3C,U+5C40,U+5C45,U+5C49,U+5C5E,U+5C65,U+5C9B,U+5CAD,U+5CF0,U+5DDD,U+5DE1,U+5DE8,U+5E03,U+5E15,U+5E2D,U+5E45,U+5E55,U+5E8A,U+5E97,U+5ED3,U+5F03-5F04,U+5F17,U+5F2F,U+5F39-5F3A,U+5F81,U+5F88,U+5FB7,U+5FD7-5FD9,U+5FF5,U+5FFD,U+6001,U+6015,U+601D,U+6025,U+6070,U+6084,U+6089,U+60A6,U+60E0,U+60EF,U+611F,U+6167,U+61C2,U+61CB,U+6218,U+6240,U+626C,U+62AB-62AC,U+62B9,U+62C5,U+62D3-62D4,U+62D6,U+62DB,U+62E3,U+62FC,U+6302,U+6321,U+6324,U+6328,U+632F,U+635F,U+63A2,U+63A9-63AA,U+63ED,U+6401,U+6405,U+642C-642D,U+643A,U+6444,U+6446-6447,U+644A,U+6469,U+6478,U+6491,U+6495,U+649E,U+64A4,U+64C5,U+64E6,U+652F,U+653F,U+6562,U+6597,U+659C,U+65A4,U+65AF,U+65C1,U+65D7,U+65E2,U+65E6,U+65E9,U+6606,U+661F,U+6625,U+6643,U+666E,U+6670,U+6676,U+6697,U+66F2,U+66FE-66FF,U+6728,U+672B,U+6731,U+6742,U+6749,U+675F,U+676F,U+677E,U+6781,U+6797,U+679A,U+67D0,U+67D3-67D4,U+67DC,U+67E0,U+67F1,U+680F,U+6811,U+6841,U+6846,U+68AF-68B0,U+68B3,U+68C9,U+68EE,U+68F5,U+695E,U+697C,U+6982,U+69DB,U+6A2A,U+6A58-6A59,U+6B20,U+6B27,U+6B67,U+6B8A-6B8B,U+6B96,U+6BC2,U+6BC5,U+6BDB,U+6C11,U+6C14,U+6C1B,U+6C1F,U+6C27,U+6C2F,U+6C5F-6C61,U+6C7D,U+6C83,U+6CBB,U+6CCA,U+6CE1-6CE2,U+6CF0,U+6CF5,U+6D01,U+6D0B,U+6D1E,U+6D32,U+6D3D,U+6D53,U+6D69,U+6D6E,U+6D82,U+6DA8,U+6DB2,U+6DB5,U+6DC6,U+6DE1,U+6E32,U+6E56,U+6EDA,U+6F5C,U+6F6E,U+6F84,U+6FB3,U+6FC0,U+704C,U+70BC,U+70E6-70E8,U+70ED,U+710A,U+7126,U+7136,U+719F,U+7231,U+725B,U+7267,U+7279,U+72B6,U+731C,U+73BB,U+73E0,U+745E,U+7483,U+74E6,U+7530,U+7545,U+7565,U+756A,U+7591,U+75D5,U+767D-767E,U+76AE,U+76C8,U+76CA,U+76D0-76D1,U+76FE,U+7709,U+77DB,U+77E9,U+7816,U+7834,U+7840,U+7845,U+7852,U+788E,U+7891,U+78B3,U+78C1,U+78D5,U+78E8,U+7965,U+79BA,U+79D8,U+79DF,U+7A00,U+7A0D-7A0E,U+7A33,U+7A7F,U+7A84,U+7AD6,U+7ADF,U+7B3A,U+7B3C,U+7B51-7B52,U+7B56,U+7B5B,U+7BAD,U+7C3F,U+7C89,U+7C92,U+7C98,U+7CCA,U+7CD6,U+7D20,U+7D27,U+7D2B,U+7D2F,U+7E41,U+7EA2,U+7EAA,U+7EAF,U+7EB3,U+7EB5,U+7EB9-7EBA,U+7EC7,U+7ED1,U+7ED8,U+7EDA,U+7EDE,U+7EE9,U+7EFC,U+7EFF,U+7F06,U+7F13,U+7F18,U+7F1D,U+7F50,U+7F57,U+7F8E,U+7FA4,U+7FF0,U+7FFC,U+8001,U+800C,U+8026,U+804A,U+804C,U+8058,U+805A,U+8089,U+8096,U+80AF,U+80F6,U+811A,U+8154,U+817E,U+819C,U+81C2,U+81F4,U+821E-821F,U+822C,U+8230-8231,U+8239,U+82AF,U+82E5,U+8336,U+8363,U+8377,U+83DC,U+8584,U+85CF,U+8651,U+865A,U+867D,U+86C7,U+8702,U+871C,U+878D,U+8840,U+8854,U+8857,U+8861,U+8863,U+886C,U+8870,U+88C1,U+88F1,U+88F8-88F9,U+897F,U+8986,U+89C6,U+89C9,U+8B66,U+8BAF,U+8BB2,U+8BC9,U+8BD1,U+8BDA,U+8BE6,U+8BFE,U+8C31,U+8C8C,U+8D2F,U+8D35,U+8D37,U+8D56,U+8DA3,U+8DC3,U+8DCC,U+8DF5,U+8E0F,U+8E2A,U+8F66,U+8F68-8F69,U+8F85-8F86,U+8F89,U+8F9E,U+8FA8,U+8FBE,U+8FC1,U+8FDF,U+8FEA,U+8FED,U+8FF9,U+9006,U+9012,U+9017,U+903B,U+9057,U+906E,U+907F,U+9171,U+9192,U+91CE,U+946B,U+94B1,U+94BB,U+94C1,U+94DC-94DD,U+94E3,U+94FA,U+94FE,U+9510,U+9525,U+9547,U+955C,U+95FB,U+9601,U+9608,U+9632-9633,U+9635-9636,U+963B,U+963F,U+9648,U+964C,U+9662,U+9669-966A,U+9676-9677,U+96D5,U+96E8,U+96EF,U+96F6,U+96FE,U+9732,U+9759,U+975E,U+9760,U+97F3,U+9877,U+987E,U+9886,U+9891,U+9897,U+98A0,U+98CE,U+9910,U+996E,U+9970,U+9986,U+9988,U+9999,U+9A6C,U+9A76,U+9A7E,U+9A91,U+9AD8,U+9C7C,U+9E7F,U+9EC4,U+9ECF,U+9ED8,U+9F13,U+9F84,U+9F99,U+FF0B,U+FF0D,U+FF0F,U+FF1D,U+FF20,U+FF5C,U+FF5E}
+@font-face{font-family:Guowen;src:url(../assets/fonts/guowen-bold-more.woff2) format("woff2");font-weight:561 900;font-display:swap;unicode-range:U+A5,U+A9,U+B0-B3,U+D8,U+E0-E1,U+E4,U+E9,U+ED,U+F7,U+FC,U+10D,U+159,U+394,U+3A9,U+3BC,U+3C0,U+418,U+430,U+432,U+43D,U+2022,U+2103,U+2192-2193,U+2212,U+2248,U+2260,U+2500,U+25CB,U+25CF,U+3014-3015,U+33A1,U+4E14,U+4E16,U+4E19,U+4E25,U+4E34,U+4E39,U+4E3D-4E3E,U+4E4E,U+4E50,U+4E58-4E59,U+4E5D,U+4E70,U+4E89,U+4EAB-4EAC,U+4EAE,U+4EB2,U+4EBF,U+4EE4,U+4EEA,U+4F17,U+4F19,U+4F34,U+4F3C,U+4F46,U+4F50,U+4F5B,U+4F73,U+4FA7,U+4FC3-4FC4,U+4FD7,U+4FEF,U+500D,U+5012,U+501F,U+5047,U+5085,U+50A8,U+50AC,U+50CF,U+513F,U+514B,U+5151,U+5170,U+5174,U+517B-517C,U+51A0,U+51B0,U+51C0,U+51CF,U+51D1,U+51DD,U+51E1,U+51EF,U+51F8-51F9,U+51FD,U+520A,U+521B,U+5229,U+523A,U+524A,U+5256,U+5265,U+5267,U+526A,U+52B2,U+52BF,U+52C9,U+52D8,U+52E4,U+52FA,U+5317,U+533F,U+5347,U+534E-534F,U+5353,U+5356-5357,U+535A,U+5360,U+5367,U+536B,U+5378,U+5385,U+538B,U+53A8,U+53C9,U+53D9,U+53EB-53EC,U+5403,U+540A,U+5410,U+541E,U+5427,U+542C,U+5438,U+543B,U+5448,U+5462,U+54D1,U+54E5,U+551B,U+552F,U+5564,U+56ED,U+56F0,U+5706,U+571F,U+5733,U+574A,U+574F-5750,U+575A,U+5761,U+57AB,U+57FA,U+5821,U+5851,U+5854,U+585E,U+58A8,U+58C1,U+58EB,U+58F0,U+58F3,U+592A,U+594F,U+5956,U+5965,U+59A5,U+59D4,U+5A92,U+5B63-5B64,U+5B66,U+5B81,U+5B85,U+5B87,U+5B89,U+5B98,U+5B9C-5B9D,U+5BA3-5BA4,U+5BB3,U+5BCC,U+5BFB,U+5C0A,U+5C14,U+5C1A,U+5C1D,U+5C24,U+5C3C,U+5C40,U+5C45,U+5C49,U+5C5E,U+5C65,U+5C9B,U+5CAD,U+5CF0,U+5DDD,U+5DE1,U+5DE8,U+5E03,U+5E15,U+5E2D,U+5E45,U+5E55,U+5E8A,U+5E97,U+5ED3,U+5F03-5F04,U+5F17,U+5F2F,U+5F39-5F3A,U+5F81,U+5F88,U+5FB7,U+5FD7-5FD9,U+5FF5,U+5FFD,U+6001,U+6015,U+601D,U+6025,U+6070,U+6084,U+6089,U+60A6,U+60E0,U+60EF,U+611F,U+6167,U+61C2,U+61CB,U+6218,U+6240,U+626C,U+62AB-62AC,U+62B9,U+62C5,U+62D3-62D4,U+62D6,U+62DB,U+62E3,U+62FC,U+6302,U+6321,U+6324,U+6328,U+632F,U+635F,U+63A2,U+63A9-63AA,U+63ED,U+6401,U+6405,U+642C-642D,U+643A,U+6444,U+6446-6447,U+644A,U+6469,U+6478,U+6491,U+6495,U+649E,U+64A4,U+64C5,U+64E6,U+652F,U+653F,U+6562,U+6597,U+659C,U+65A4,U+65AF,U+65C1,U+65D7,U+65E2,U+65E6,U+65E9,U+6606,U+661F,U+6625,U+6643,U+666E,U+6670,U+6676,U+6697,U+66F2,U+66FE-66FF,U+6728,U+672B,U+6731,U+6742,U+6749,U+675F,U+676F,U+677E,U+6781,U+6797,U+679A,U+67D0,U+67D3-67D4,U+67DC,U+67E0,U+67F1,U+680F,U+6811,U+6841,U+6846,U+68AF-68B0,U+68B3,U+68C9,U+68EE,U+68F5,U+695E,U+697C,U+6982,U+69DB,U+6A2A,U+6A58-6A59,U+6B20,U+6B27,U+6B67,U+6B8A-6B8B,U+6B96,U+6BC2,U+6BC5,U+6BDB,U+6C11,U+6C14,U+6C1B,U+6C1F,U+6C27,U+6C2F,U+6C5F-6C61,U+6C7D,U+6C83,U+6CBB,U+6CCA,U+6CE1-6CE2,U+6CF0,U+6CF5,U+6D01,U+6D0B,U+6D1E,U+6D32,U+6D3D,U+6D53,U+6D69,U+6D6E,U+6D82,U+6DA8,U+6DB2,U+6DB5,U+6DC6,U+6DE1,U+6E32,U+6E56,U+6EDA,U+6F5C,U+6F6E,U+6F84,U+6FB3,U+6FC0,U+704C,U+70BC,U+70E6-70E8,U+70ED,U+710A,U+7126,U+7136,U+719F,U+7231,U+725B,U+7267,U+7279,U+72B6,U+731C,U+73BB,U+73E0,U+745E,U+7483,U+74E6,U+7530,U+7545,U+7565,U+756A,U+7591,U+75D5,U+767D-767E,U+76AE,U+76C8,U+76CA,U+76D0-76D1,U+76FE,U+7709,U+77DB,U+77E9,U+7816,U+7834,U+7840,U+7845,U+7852,U+788E,U+7891,U+78B3,U+78C1,U+78D5,U+78E8,U+7965,U+79BA,U+79D8,U+79DF,U+7A00,U+7A0D-7A0E,U+7A33,U+7A7F,U+7A84,U+7AD6,U+7ADF,U+7B3A,U+7B3C,U+7B51-7B52,U+7B56,U+7B5B,U+7BAD,U+7C3F,U+7C89,U+7C92,U+7C98,U+7CCA,U+7CD6,U+7D20,U+7D27,U+7D2B,U+7D2F,U+7E41,U+7EA2,U+7EAA,U+7EAF,U+7EB3,U+7EB5,U+7EB9-7EBA,U+7EC7,U+7ED1,U+7ED8,U+7EDA,U+7EDE,U+7EE9,U+7EFC,U+7EFF,U+7F06,U+7F13,U+7F18,U+7F1D,U+7F50,U+7F57,U+7F8E,U+7FA4,U+7FF0,U+7FFC,U+8001,U+800C,U+8026,U+804A,U+804C,U+8058,U+805A,U+8089,U+8096,U+80AF,U+80F6,U+811A,U+8154,U+817E,U+819C,U+81C2,U+81F4,U+821E-821F,U+822C,U+8230-8231,U+8239,U+82AF,U+82E5,U+8336,U+8363,U+8377,U+83DC,U+8584,U+85CF,U+8651,U+865A,U+867D,U+86C7,U+8702,U+871C,U+878D,U+8840,U+8854,U+8857,U+8861,U+8863,U+886C,U+8870,U+88C1,U+88F1,U+88F8-88F9,U+897F,U+8986,U+89C6,U+89C9,U+8B66,U+8BAF,U+8BB2,U+8BC9,U+8BD1,U+8BDA,U+8BE6,U+8BFE,U+8C31,U+8C8C,U+8D2F,U+8D35,U+8D37,U+8D56,U+8DA3,U+8DC3,U+8DCC,U+8DF5,U+8E0F,U+8E2A,U+8F66,U+8F68-8F69,U+8F85-8F86,U+8F89,U+8F9E,U+8FA8,U+8FBE,U+8FC1,U+8FDF,U+8FEA,U+8FED,U+8FF9,U+9006,U+9012,U+9017,U+903B,U+9057,U+906E,U+907F,U+9171,U+9192,U+91CE,U+946B,U+94B1,U+94BB,U+94C1,U+94DC-94DD,U+94E3,U+94FA,U+94FE,U+9510,U+9525,U+9547,U+955C,U+95FB,U+9601,U+9608,U+9632-9633,U+9635-9636,U+963B,U+963F,U+9648,U+964C,U+9662,U+9669-966A,U+9676-9677,U+96D5,U+96E8,U+96EF,U+96F6,U+96FE,U+9732,U+9759,U+975E,U+9760,U+97F3,U+9877,U+987E,U+9886,U+9891,U+9897,U+98A0,U+98CE,U+9910,U+996E,U+9970,U+9986,U+9988,U+9999,U+9A6C,U+9A76,U+9A7E,U+9A91,U+9AD8,U+9C7C,U+9E7F,U+9EC4,U+9ECF,U+9ED8,U+9F13,U+9F84,U+9F99,U+FF0B,U+FF0D,U+FF0F,U+FF1D,U+FF20,U+FF5C,U+FF5E}
+/* Numbers get their own drawing. An order number must never read as the letter O. */
+@font-face{font-family:Guowen;src:url(../assets/fonts/latin-medium.woff2) format("woff2");font-weight:100 560;font-display:swap;unicode-range:U+20-7E,U+B7,U+D7,U+2013}
+@font-face{font-family:Guowen;src:url(../assets/fonts/latin-bold.woff2) format("woff2");font-weight:561 900;font-display:swap;unicode-range:U+20-7E,U+B7,U+D7,U+2013}
+@font-face{font-family:Pen;src:url(../assets/fonts/pen.woff2) format("woff2");font-display:swap}
+:root{
+ --face:Guowen,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#1b1d55;--pen:#2340d9;--red:#d3302a;--desk:#eceef5;
+ --ply-1:#fff;--ply-2:#f7c5ce;--ply-3:#f9de7c;--ply-4:#bdd7f4;--ply-5:#bfe3c7;
+ --paper:var(--ink);--black:var(--desk);--muted:#46498a;--dim:#5b5e97;--body:#46498a;--mist:#fff;--clay:var(--pen);--edge:#1b1d5530;--rule:#1b1d5526;--ice:var(--pen);--sky:var(--pen);--hot:var(--pen);--panel:#fff;
+ --lift:0 24px 60px #1b1d5526,0 1px 3px #1b1d5533;color-scheme:light;background:var(--desk);color:var(--ink)
+}
+body[data-page] :is(h1,h2,h3){font-family:var(--face);font-weight:700;letter-spacing:0}
+::selection{background:#f9de7c;color:var(--ink)}
+/* Header */
+body[data-page] .skip{background:var(--ink);color:#fff}
+body[data-page] .head.head{background:var(--desk);border-color:#1b1d551f;backdrop-filter:none}
+body[data-page] .head.head.expanded{background:var(--desk)}
+body[data-page=home] .head:not(.scrolled):not(.expanded){background:transparent;border-color:transparent}
+body[data-page] .head .gw-wordmark{content:url(../assets/brand/guowen-ink.svg)}
+body[data-page] .main-nav a{color:var(--muted)}
+body[data-page] .main-nav a:is(:hover,[aria-current]){color:var(--ink)}
+body[data-page] .btn{border-radius:4px;font-family:var(--face);font-weight:600;font-size:.96rem;letter-spacing:0}
+body[data-page] .btn:not(.accent,.ghost,.dark,.nav-cta){background:var(--ink);color:#fff}
+body[data-page] .btn:not(.accent,.ghost,.dark,.nav-cta):hover{background:var(--pen)}
+body[data-page] .btn.nav-cta{background:var(--ink);color:#fff}
+body[data-page] .btn.nav-cta:hover{background:var(--pen)}
+body[data-page] .btn.accent{background:var(--pen);color:#fff}
+body[data-page] .btn.accent:hover{background:var(--ink)}
+body[data-page] .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+body[data-page] .btn.ghost:hover{background:var(--ink);color:#fff}
+/* First screen */
+.pad-hero{position:relative;overflow:hidden;display:grid;align-items:center;min-height:clamp(620px,calc(100svh - 84px),1000px);padding-top:var(--bar)}
+.pad-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);align-items:center;gap:clamp(12px,2vw,40px)}
+.pad-copy{container-type:inline-size}
+.pad-copy h1{font-size:min(22.4cqw,8.6rem);line-height:1.16;margin-left:-.04em;white-space:nowrap}
+.pad-copy>p span{display:inline-block}
+.pad-copy>p{margin-top:clamp(18px,2vw,32px);font-size:clamp(1.08rem,1.3vw,1.4rem);line-height:1.8;color:var(--muted)}
+.pad-copy .flow-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,2.6vw,42px)}
+.pad-copy .btn{min-height:54px;padding-inline:clamp(16px,1.6vw,28px);white-space:nowrap}
+body[data-page=home] .pad-film{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;color:var(--pen);font-weight:600}
+body[data-page=home] .pad-film:hover{color:var(--ink)}
+body[data-page=home] .pad-film svg{color:inherit}
+.pad{width:100%;height:auto;max-height:min(80svh,860px);overflow:visible;font-family:var(--face)}
+.pad text{font-weight:500}
+.pad .pad-hand text,.pad-hand{font-family:Pen,"Kaiti SC",KaiTi,cursive}
+.pad-ply{transition:transform .32s var(--ease);cursor:pointer}
+.pad-ply:hover,[data-ply].is-near .pad-ply{transform:translate(17px,24px)}
+.pad-tag text:first-of-type{font-weight:700}
+.pad-tag{cursor:pointer}
+.pad-tag:hover text:first-of-type{fill:var(--pen)}
+.pad-tag:focus-visible{outline-offset:8px}
+.pad-hero .hero-tools{inset:auto 0 0 auto;width:auto}
+body[data-page=home] .hero-tools [data-motion]{width:44px;height:44px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+body[data-page=home] .hero-tools [data-motion]:hover{background:var(--ink);color:#fff}
+/* Systems we connect to: a plain list, nothing slides away while you read it. */
+body[data-page=home] .partners{background:none;border:0}
+body[data-page=home] .partners>.wrap{height:auto;display:grid;grid-template-columns:auto 1fr;gap:14px clamp(28px,4vw,64px);align-items:baseline;padding-block:22px 46px;border-top:1.5px solid var(--ink)}
+body[data-page=home] .partners h2{font-size:1rem;color:var(--ink);white-space:nowrap}
+.logo-list{display:flex;flex-wrap:wrap;gap:12px clamp(20px,2.3vw,38px)}
+.logo-list span{display:inline-flex;align-items:center;gap:8px;font-size:1.06rem;font-weight:600;color:var(--muted)}
+.logo-list :is(img,svg){width:20px;height:20px}
+.logo-list img{filter:brightness(0) invert(27%) sepia(28%) saturate(1500%) hue-rotate(201deg)}
+/* The films play on the sheets themselves. */
+body[data-page] .show{color:var(--ink);background:var(--desk)}
+.show-layer{overflow:hidden}
+.show:is(.show-home,.show-ability) .show-layer{box-shadow:0 0 60px #1b1d5540}
+.show:is(.show-home,.show-ability) .show-layer:before,.show:is(.show-home,.show-ability) .show-layer:after,.fde-sheet:before,.fde-sheet:after,.cta-band:before,.cta-band:after,.show-delivery:before,.show-delivery:after{content:'';position:absolute;z-index:1;top:0;bottom:0;width:42px;background:radial-gradient(circle,#1b1d552e 5.500px,transparent 6.200px) 50% 8px/42px 38px repeat-y}
+.show:is(.show-home,.show-ability) .show-layer:before,.fde-sheet:before,.cta-band:before,.show-delivery:before{left:0;border-right:1.5px dashed #1b1d5547}
+.show:is(.show-home,.show-ability) .show-layer:after,.fde-sheet:after,.cta-band:after,.show-delivery:after{right:0;border-left:1.5px dashed #1b1d5547}
+body[data-page] .show-head p{color:var(--muted)}
+body[data-page=show] #main :is(p,li,small){text-wrap:pretty}
+body[data-page] .show-cue{color:var(--ink);font-family:var(--face);font-weight:600;letter-spacing:0}
+body[data-page] .show-toggle{background:var(--ink);color:#fff}
+body[data-page] .show-toggle:hover{background:var(--pen)}
+body[data-page] .show-chapters button{color:var(--muted);font-family:var(--face);font-size:clamp(.9rem,1.02vw,1.06rem)}
+body[data-page] .show-chapters button:is(:hover,[aria-current]){color:var(--ink)}
+body[data-page] .show-chapters i{background:#1b1d552e;border-radius:0}
+body[data-page] .show-price{color:var(--muted)}
+body[data-page] .show-price b{color:var(--ink);font-family:var(--face)}
+body[data-page=show] .show-side nav a,body[data-page=show] .show-kinds button,body[data-page=show] .show-full{color:var(--muted)}
+body[data-page=show] :is(.show-side nav a,.show-kinds button,.show-full):hover{color:var(--ink);background:#1b1d5514}
+body[data-page=show] .show-side nav a[aria-current]{background:var(--ink);color:#fff}
+body[data-page=show] .show-kinds button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2.5px var(--pen);background:none}
+body[data-page] .show-more>p{color:var(--muted)}
+body[data-page] .inline{text-decoration-color:currentColor}
+body[data-page] .inline:hover{color:var(--pen)}
+body[data-page=show] .show-words summary{color:var(--muted)}
+body[data-page=show] .show-delivery{background:#fff}
+body[data-page=show] .show-glow{opacity:.16}
+body[data-page=show] .show-sheet{border-radius:2px;box-shadow:0 26px 60px #1b1d5540,0 2px 6px #1b1d5533}
+body[data-page=show] .show-thumbs{--hole:#eceef5;border-radius:0}
+body[data-page=show] .show-thumbs button{filter:saturate(.75);opacity:.62;transition:opacity .25s}
+body[data-page=show] .show-thumbs button:is(:hover,[aria-current],:focus-visible){filter:none;opacity:1}
+/* Works */
+body[data-page=home] .work-samples{background:none;border:0}
+body[data-page=home] .block-heading h2,body[data-page=home] .fde-spot h2,body[data-page=home] .diag-home h2{font-size:clamp(2rem,3.7vw,4.2rem);line-height:1.25}
+body[data-page=home] .showcase-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:38px 24px}
+body[data-page=home] .showcase-grid .impact{grid-column:span 4;background:none;border:0;border-radius:0;color:var(--ink);overflow:visible}
+body[data-page=home] .showcase-grid .impact:first-child{grid-column:span 8;grid-row:span 2}
+body[data-page=home] .showcase-grid .impact:hover{transform:none}
+/* The picture repaints under the pointer. The link around it takes the click. */
+a [data-live]{pointer-events:none}
+body[data-page=home] .showcase-grid .work-art{background:#fff;box-shadow:0 0 0 1.5px #1b1d5526;transition:box-shadow .25s}
+body[data-page=home] .showcase-grid .impact:is(:hover,.is-live) .work-art{box-shadow:0 0 0 2.5px var(--pen)}
+body[data-page=home] .showcase-grid .impact:first-child .work-art{aspect-ratio:auto;flex:1}
+body[data-page=home] .live-caption{padding:15px 0 0}
+body[data-page=home] .live-caption h3{font-size:clamp(1.1rem,1.35vw,1.5rem)}
+body[data-page=home] .showcase-grid .impact:first-child h3{font-size:clamp(1.4rem,2vw,2.2rem)}
+body[data-page=home] .live-more{margin-top:8px;font-size:1.06rem;color:var(--muted)}
+body[data-page=home] .live-caption p{color:var(--pen);font-weight:600}
+body[data-page=home] .show-preview{background:#fff}
+/* The pilot lies on one long sheet instead of in a box. */
+.fde-sheet{position:relative;background:#fff;overflow:clip}
+body[data-page=home] .show-clip{background:none;border-radius:0}
+/* The enquiry is itself a slip to fill in. */
+body[data-page=home] .diag-home{background:none;border:0}
+body[data-page=home] .diag-box{background:#fff;border:0;border-radius:0;box-shadow:0 24px 60px #1b1d5526,0 1px 3px #1b1d5533;padding:clamp(24px,3vw,48px)}
+body[data-page=home] .diag-box select{background-color:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;min-height:52px}
+body[data-page=home] .diag-box legend small{color:var(--dim)}
+body[data-page=home] .option-chip span{background:#fff;color:var(--ink);border:1.5px solid #1b1d5552;border-radius:0}
+body[data-page=home] .option-chip:hover span{border-color:var(--ink)}
+body[data-page=home] .option-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+/* Shared parts. A slip is one sheet of the pad: holes down both sides, a serial number in red. */
+.slip{position:relative;background:var(--sheet,#fff);color:var(--ink);padding:clamp(24px,2.8vw,46px) clamp(44px,4.4vw,72px);box-shadow:var(--lift)}
+.slip:before,.slip:after{content:'';position:absolute;top:0;bottom:0;width:28px;background:radial-gradient(circle,#1b1d5530 3.700px,transparent 4.300px) 50% 5px/28px 24px repeat-y;pointer-events:none}
+.slip:before{left:0;border-right:1.2px dashed #1b1d5547}.slip:after{right:0;border-left:1.2px dashed #1b1d5547}
+.slip-no{font-family:var(--face);font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.ply-1{--sheet:var(--ply-1)}.ply-2{--sheet:var(--ply-2)}.ply-3{--sheet:var(--ply-3)}.ply-4{--sheet:var(--ply-4)}.ply-5{--sheet:var(--ply-5)}
+.ply-2,.ply-3,.ply-4,.ply-5{--muted:#35377a;--dim:#3d3f80;--edge:#1b1d5540;--rule:#1b1d5538;--red:#ab1a16;--pen:#1c33b5}
+.perf{border:0;border-top:1.5px dashed #1b1d5552;margin:0}
+.stamp{display:block;width:var(--stamp,150px);height:auto;color:var(--red);transform:rotate(-8deg);mix-blend-mode:multiply}
+.stamp.is-new{animation:stamp .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes stamp{from{opacity:0;transform:rotate(-3deg) scale(1.7)}60%{opacity:1;transform:rotate(-9deg) scale(.95)}}
+.origin{width:fit-content;font-size:.94rem;font-weight:600;color:var(--muted);line-height:1.5}.origin+:is(h1,h2){margin-top:12px}
+/* The band above the footer is the next sheet waiting to be written on. */
+body[data-page] .cta-band{position:relative;background:var(--ply-3);color:var(--ink)}
+body[data-page] .cta-strip{min-height:220px;padding:48px 0}
+body[data-page] .cta-strip h2{word-break:keep-all;font-size:clamp(1.9rem,3.4vw,3.9rem)}
+body[data-page] .cta-strip p{color:#35377a}
+body[data-page] .btn.dark{background:var(--ink);color:#fff}
+body[data-page] .btn.dark:hover{background:var(--pen)}
+body[data-page] .quick{background:#fff;border-color:#1b1d5533;backdrop-filter:none}
+body[data-page] .quick a.book{background:var(--ink);border-color:var(--ink);color:#fff;border-radius:4px;min-height:44px;align-self:center}
+body[data-page] .overlay{background:#fff;color:var(--ink);border:0;border-radius:2px;box-shadow:0 40px 120px #1b1d5559}
+.overlay::backdrop{background:#1b1d55b8;backdrop-filter:none}
+/* Last sheet in every pad: the carbon. */
+body[data-page] #footer{--paper:#fff;--muted:#c3c5ec;--dim:#a9acdf;--edge:#ffffff2e;background:var(--ink);color:#fff;border:0}
+body[data-page] .foot-nav a{color:#c3c5ec}
+body[data-page] #footer p{text-wrap:balance}
+body[data-page] .foot-nav a:hover{color:#fff}
+@media(max-width:1180px){.pad-note{display:none}.pad .pad-tag text:first-of-type{font-size:24px;transform:translateY(8px)}}
+@media(max-width:1180px){.show:is(.show-home,.show-ability) .show-layer:before,.show:is(.show-home,.show-ability) .show-layer:after,.fde-sheet:before,.fde-sheet:after,.cta-band:before,.cta-band:after,.show-delivery:before,.show-delivery:after{display:none}}
+@media(max-width:960px){
+ .pad-hero{min-height:0;padding-block:calc(var(--bar) + 34px) 30px}
+ .pad-wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+ .pad-copy h1{font-size:min(18.4cqw,6.4rem)}
+ .pad-art{max-width:660px;width:100%;margin-inline:auto}
+ body[data-page=home] .showcase-grid .impact{grid-column:span 6}
+ body[data-page=home] .showcase-grid .impact:first-child{grid-column:1/-1;grid-row:auto}
+ body[data-page=home] .showcase-grid .impact:first-child .work-art{aspect-ratio:5/3;flex:none}
+ body[data-page=home] .showcase-grid .impact:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .pad-hero{padding-top:calc(var(--bar) + 26px)}
+ .pad-wrap{gap:18px}
+ .pad-copy h1{font-size:20.4cqw}
+ .pad-copy .flow-cta{display:grid;grid-template-columns:1fr;width:auto;gap:10px}
+ .pad-copy .flow-cta .btn{width:100%}
+ .pad-tag{display:none}
+ .pad-art{margin:0 -6px 26px}
+ body[data-page=home] .partners>.wrap{grid-template-columns:1fr}
+ body[data-page=home] .showcase-grid{gap:30px}
+ body[data-page=home] .showcase-grid .impact{grid-column:1/-1}
+}
+@media(max-width:960px){body[data-page] .nav-actions .btn.nav-cta{min-height:44px}body[data-page] #menu{flex:none;min-width:44px;min-height:44px}}
+@media(max-width:374px){body[data-page] .nav-actions .btn.nav-cta{font-size:.8125rem;padding-inline:9px}}
+@media(max-height:480px) and (orientation:landscape) and (min-width:701px){.pad-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.pad-tag{display:none}.pad-copy h1{font-size:min(20cqw,5rem)}}
+@media(max-width:340px){body[data-page] .head .gw-wordmark{width:126px}}
+/* An address that leads nowhere */
+.lost{padding-block:clamp(48px,7vw,104px)}
+.lost .slip{max-width:860px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 40px;align-items:center}
+.lost h1{grid-column:1/-1;font-size:clamp(28px,4.4vw,56px);margin:0}
+.lost p{grid-column:1/-1;margin:0;line-height:1.8;color:var(--muted)}
+.lost dl{margin:0;display:grid;gap:6px;min-width:0}.lost dt{font-size:14px;color:var(--muted)}
+.lost dd{margin:0;font-weight:600;overflow-wrap:anywhere;border-bottom:1.5px solid #1b1d5552;padding-bottom:8px}
+.lost .link-group{grid-column:1/-1}
+@media(max-width:600px){.lost .slip{grid-template-columns:minmax(0,1fr)}.lost p br{display:none}}

@@ -1,13 +1,14 @@
 import {files} from '../data/intake-files.js'
+import {page,bindPage} from './intake-page.js'
 
-const arms=[
+export const arms=[
  {a:'A1',b:'B1',label:'换预约人',sub:'首期只用 ERP 副本',reason:'公司简称、经办人、邮箱和备注全部换掉。逐字节核对，原件没有变化。'},
  {a:'B1',b:'B2',label:'扩大范围',sub:'接入 Excel，增加跨岗位复测',reason:'预约人仍是乙。首期加上 Excel 的数据映射和跨岗位复测。原来暂缓的两笔工作，现在都能在报价明细里找到。'},
  {a:'A2',b:'B2',label:'再次换人',sub:'保留两套系统',reason:'保留 ERP 和 Excel，再换一次预约资料。两份导出文件仍然完全相同。业务同事凭回执另查联系人。'}
 ]
-const nfmt=n=>n.toLocaleString('zh-CN')
-const who=id=>id.startsWith('A')?'甲':'乙'
-const label=id=>id.endsWith('1')?'精简验证':'常规范围'
+export const nfmt=n=>n.toLocaleString('zh-CN')
+export const who=id=>id.startsWith('A')?'甲':'乙'
+export const label=id=>id.endsWith('1')?'精简验证':'常规范围'
 const source=id=>Uint8Array.from(atob(files[id]),x=>x.charCodeAt(0))
 const enc=new TextDecoder('utf-8')
 const memo={}
@@ -21,6 +22,7 @@ export function inspect(id){
  const [,amount,time]=rows[3]
  return memo[id]={id,tag,amount,time,bytes,rows}
 }
+export const originals=id=>enc.decode(inspect(id).bytes)
 export function compare(i){
  const test=arms[i]||arms[0],a=inspect(test.a),b=inspect(test.b)
  const equal=a.bytes.length===b.bytes.length&&a.bytes.every((v,j)=>v===b.bytes[j])
@@ -47,12 +49,10 @@ function extract(){
  return ['智能体基础功能','增加 Excel 数据映射','跨岗位权限与复测','首期合计'].map((key,i)=>`<tr><th scope="row">${key}</th>${[a,b].map(v=>`<td><b>${v[i][1]}</b><span>${v[i][2]}</span></td>`).join('')}</tr>`).join('')
 }
 export const intakeTitle='换了联系人，工程师收到的文件会变吗？'
-function nav(standalone){
- return standalone?'':`<div class="gh-back"><a href="#cases?type=own">← 国文自研项目</a><div><a href="./intake.html" download="国文信息科技-初诊单交接实测.html">保存互动版 ↓</a><a href="./intake.pdf" download="国文信息科技-初诊单交接实测.pdf">两页 PDF ↓</a></div></div>`
-}
 export function intake(standalone=false){
  const title='初诊单交接实测 · 国文自研'
- const html=`<article class="wrap gw-handoff">${nav(standalone)}
+ if(!standalone)return {html:page(),title,bind:bindPage}
+ const html=`<article class="wrap gw-handoff">
  <div class="gh-opening"><div class="gh-story">
   <div><p class="gh-kicker">国文官网实测　/　模拟预约资料</p>
   <h1><span>换了联系人，</span><span>工程师收到的</span><span>文件会变吗？</span></h1>
@@ -83,12 +83,12 @@ export function intake(standalone=false){
   <p class="gh-foot">本页在浏览器内比较原文件。文件保留国文的业务电话。以上结果只针对这四份模拟样本，预约记录仍可由获准人员关联查询。真实项目的权限、留存期限和转发范围需另行确认。</p>
  </section>
  <footer class="gh-end"><div><h2>你们交接一张单时，<br>下一个人要知道什么？</h2><p>拿一张脱敏样单，让接手人圈出完成工作必须保留的字段。用这张单，先试一次。</p></div>
- ${standalone?`<button class="gh-cta" type="button" data-gh-outline>保存沟通提纲 ↓</button>`:`<a class="gh-cta" href="#diagnosis?solution=agents">试用国文初诊 ↗</a>`}</footer>
+ <button class="gh-cta" type="button" data-gh-outline>保存沟通提纲 ↓</button></footer>
  <dialog class="gh-reader" aria-labelledby="gh-modal-title"><div class="gh-head"><b id="gh-modal-title">初诊方案</b><button type="button" data-gh-current>保存原件 ↓</button><button type="button" data-gh-close autofocus>关闭</button></div><div class="gh-view"></div></dialog>
  </article>`
  return {html,title,bind:bindIntake}
 }
-function download(bytes,name,mime='text/html;charset=utf-8'){
+export function download(bytes,name,mime='text/html;charset=utf-8'){
  const address=URL.createObjectURL(new Blob([bytes],{type:mime}))
  const a=document.createElement('a');a.href=address;a.download=name;document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(address),30000)

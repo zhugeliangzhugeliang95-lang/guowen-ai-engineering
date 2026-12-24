@@ -52,7 +52,6 @@ const paths={
  alert:'M12 3 2 21h20ZM12 10v4M12 17v.5',module:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
  sheet:'M5 3h10l4 4v14H5ZM15 3v5h4M8 12h8M8 16h6'}
 export const icon=(name,size=18)=>`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.module}"/></svg>`
-export const label=(e,cn='')=>`<div class="eyebrow"><i></i><span lang="en">${e}</span>${cn?'<b>'+cn+'</b>':''}</div>`
 export function saveText(filename,txt,type='text/plain'){
  const u=URL.createObjectURL(new Blob(['\uFEFF',txt],{type:type+';charset=utf-8'})),a=document.createElement('a')
  a.href=u;a.download=filename;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6000)

@@ -74,3 +74,13 @@
 ## 技术图标
 
 首页的部分技术图标来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)，见[图标清单与版本](../public/assets/partners/SOURCE.txt)和[许可原文](../public/assets/partners/LICENSE.txt)。商标归其各自的权利人所有。展示可评估的集成方向不代表合作或背书。
+
+## 字体
+
+标题、数字和手写字使用开源字体，只截取了网站用到的字。版权与许可原文见 [OFL.txt](../public/assets/fonts/OFL.txt)。
+
+| 用途 | 字体 | 作者 | 许可 |
+|---|---|---|---|
+| 中文标题 | [Glow Sans SC Extended（未来荧黑）](https://github.com/welai/glow-sans) | Project Welai | SIL OFL 1.1 |
+| 数字与英文 | [Archivo](https://github.com/Omnibus-Type/Archivo) | The Archivo Project Authors | SIL OFL 1.1 |
+| 单据上的手写字 | [Long Cang（龙苍）](https://github.com/googlefonts/longcang) | The Long Cang Project Authors | SIL OFL 1.1 |

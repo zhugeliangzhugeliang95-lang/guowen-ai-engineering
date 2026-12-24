@@ -1,4 +1,4 @@
-import {opener,afterWork,bindOpener} from '../field-story.js'
+import {opener,afterWork} from '../field-story.js'
 import {loaders} from './catalog.js'
 import {piece,modelLink} from './selection.js'
 import {sources} from './sources.js'
@@ -14,7 +14,6 @@ export function workTitle(c,back){
 export async function bindWork(c){
  const root=document.querySelector('[data-mount-work="'+c.id+'"]')
  if(!root)return
- bindOpener(c)
  const note=root.parentNode.querySelector('[data-work-note]'),pic=photos[c.id]
  try{
   const p=(await loaders[c.id]()).default

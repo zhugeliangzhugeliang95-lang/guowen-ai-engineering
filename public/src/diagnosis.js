@@ -1,12 +1,12 @@
 
-import {$,$$,esc,opt,label,icon,saveText,caseUrl} from './common.js'
+import {$,$$,esc,opt,icon,saveText,caseUrl} from './common.js'
 import {industries} from '../data/cases.js'
 import {studies} from '../data/studies.js'
 import {scales,pains,sectors,diagnose} from '../data/rules.js'
 import {createState,currentRef,contextText,profile,outlineHTML,outlineText,bindOutline} from './lead.js'
 import {specialize,refreshLinks} from './topics.js'
 import {deliveryContact} from './assessment.js'
-import {inspection,assuranceHeader,bindInspection} from './acceptance.js'
+import {inspection,assuranceHeader,sampleCount,dayStrip,term,bindTerms,bindInspection} from './acceptance.js'
 import {draftPlan,briefText as workText} from './studio/estimate.js'
 import {deliveryForWork} from './studio/delivery.js'
 import {findCase} from './models.js'
@@ -33,14 +33,14 @@ export function briefText(r){
 function report(r,state){
  if(!r){
   const done=Object.keys(options).filter(k=>state[k]).length
-  return `<div class="waiting"><div class="toolbar">${label('PILOT BRIEF','诊断简报')}<b>${done} / 3</b></div><div class="progress-parts">${Object.keys(options).map(k=>`<i class="${state[k]?'filled':''}"></i>`).join('')}</div>
+  return `<div class="waiting"><div class="toolbar"><b>${done} / 3</b></div><div class="progress-parts">${Object.keys(options).map(k=>`<i class="${state[k]?'filled':''}"></i>`).join('')}</div>
    <h2>${done===0?'从一件耗时的事开始。':'再选'+(3-done)+'项，生成简报。'}</h2>
    <p>${done?'还需要选择'+Object.keys(options).filter(k=>!state[k]).map(k=>fieldNames[k]).join('、')+'。':'选好三项，我们会列出试点范围、要准备的材料、需要谁复核，以及如何判断有没有用。'}</p>
    <div class="brief-lines">${Object.keys(options).map(k=>`<div><span>${fieldNames[k]}</span><b>${state[k]?esc(k==='pain'&&currentRef(state)?currentRef(state).title:display(options[k][state[k]])):'待选择'}</b></div>`).join('')}</div>
    <p class="mini">无需联系方式，完成即可下载。</p></div>`
  }
  return `<div class="filled-brief">
- <div class="toolbar">${label('PILOT BRIEF','初步诊断')}<button data-brief class="save-brief">${icon('save',18)}保存简报</button></div>
+ <div class="toolbar"><button data-brief class="save-brief">${icon('save',18)}保存简报</button></div>
  <h2>${esc(r.title)}</h2><p class="brief-meta">${esc(r.profile)}</p>
  <div class="brief-rows">
   ${row('第一步的范围',r.scope+'。'+r.owner+'。')}${r.output?row('拟交付',r.output):''}
@@ -56,7 +56,7 @@ const selectField=(k,state)=>`<label>${fieldNames[k]}<select required name="${k}
 function booking(state,compact=false){
  const r=brief(state),offline=globalThis.location?.protocol==='file:'
  return `<section class="booking-section section" id="booking"${!compact&&!r?' hidden':''}>
- <div class="booking-text">${label('CONTACT','业务沟通')}<h2>用 20 分钟看一条流程</h2>
+ <div class="booking-text"><h2>用 20 分钟看一条流程</h2>
  <p>先说你们现在怎么做、哪一步最容易返工，最后定下试用的范围、复核人和样本。初次沟通无需上传文件。</p><details class="agenda"><summary>第一次聊什么</summary>${meeting.map(([a,b])=>row(a,b)).join('')}</details>
  <p class="booking-summary">${esc(contextText(currentRef(state))||profile(state))}</p>
  <div class="booking-alt">${compact?'<a class="inline" data-diag href="#diagnosis">先生成试点简报</a>':'<button class="inline" data-brief>保存本次简报</button>'}</div>
@@ -139,7 +139,7 @@ function bindBooking(state,compact=false){
 }
 function assessment(state){
  const c=currentRef(state)
- return `<div class="wrap assessment-wrap"><div class="page-head intro-head"><div>${label('ASSESSMENT','试点选择')}<h1>试点简报</h1></div><p>选择行业、团队人数和要改进的工作，即可拿到第一轮的材料清单、分工和验收办法。无需填写联系方式。</p></div>
+ return `<div class="wrap assessment-wrap"><div class="page-head intro-head"><div><h1>试点简报</h1></div><p>选择行业、团队人数和要改进的工作，即可拿到第一轮的材料清单、分工和验收办法。无需填写联系方式。</p></div>
  ${c?`<div class="context-bar"><span>参考${esc(c.kind)}　<a class="inline" href="${c.href}">${esc(c.name)}</a></span><a class="inline" href="#diagnosis">改选其他场景</a></div>`:''}
  <div class="assessment-grid"><form id="assessment">${Object.keys(options).map(k=>radio(k,state)).join('')}<div class="toolbar"><button class="clear" type="reset">${icon('reset',17)}重新选择</button><button class="btn accent thin" type="button" data-view-brief>查看简报</button></div>
  <p class="mini context-note"></p></form>
@@ -223,30 +223,25 @@ function requestList(state){
  const x=currentRef(state)
  return ['国文信息科技　/　单流程试点沟通清单',x?contextText(x):'请先选择一个岗位和一条流程','',...meeting.map(v=>v.join('　')),'','请准备',...(x?x.materials:['脱敏样本、人工结果和代表性的异常记录']),'',...(x?['交付目标　'+x.output,'验收口径　'+x.metric,'人工把关　'+x.guard,'']:[]),'阶段安排（建议，待双方确认）',...days.map(([h,t,s,d],i)=>[h+'　'+t,commitment[i][0],s,'拟交付　'+d,'签收　'+commitment[i][1]].join('\n')),'',...procurement.map(x=>x.join('\n')),'',outlineText(state),'','起算前确认范围、样本和验收人。此清单不构成报价、工期或上线承诺。'].join('\n')
 }
-function delivery(state,open,contact,p){
- const c=findCase(p.get('case'))
- const x=currentRef(state),route=part=>specialize('#delivery?part='+part+(c?'&kind=flow':''),state.source)
- const source=x
- return `<div class="wrap delivery"><div class="page-head intro-head"><div>${label('DELIVERY','前沿部署工程')}<h1>交付保障</h1></div>
- <p>FDE 工程师跟经办人一起做一笔业务，再由另一位同事独立复测。样本、差异和退回办法都要留记录。<a class="inline" href="#show?part=delivery">看动画，72 小时怎么走</a></p></div>
- ${source?`<div class="context-bar"><span>正在讨论　<a class="inline" href="${source.href}">${esc(source.name)}</a></span><a href="#delivery" class="inline">改选通用流程</a></div>`:''}
- <nav aria-label="交付与合作目录" class="delivery-links">${[['assure','验收表'],['pilot','72 小时试点'],['process','交付流程'],['data','数据与权限'],['modes','采购与交接'],['budget','投入测算'],['booking','预约沟通']].map(([k,t])=>`<a href="${route(k)}">${t}</a>`).join('')}</nav>
- ${assuranceHeader(route)}
+const facts=rows=>`<dl class="term-facts">${rows.map(([t,text,small])=>`<div><dt>${small?`<small>${small}</small>`:''}${t}</dt><dd>${text}</dd></div>`).join('')}</dl>`
+function delivery(state,contact,p){
+ const c=findCase(p.get('case')),x=currentRef(state),route=part=>specialize('#delivery?part='+part+(c?'&kind=flow':''),state.source)
+ return `<div class="wrap delivery"><header class="deliver-head"><h1>交付保障</h1>
+ <p>FDE 工程师跟经办人一起做一笔业务，再由另一位同事独立复测。样本、差异和退回办法都要留记录。 <a class="inline" href="#show?part=delivery">看动画，72 小时怎么走</a></p></header>
+ ${x?`<div class="subject-bar"><p>正在讨论<a class="inline" href="${x.href}">${esc(x.name.replaceAll(' · ','，'))}</a></p><a href="#delivery" class="inline">改选通用流程</a></div>`:''}
+ <nav aria-label="交付与合作目录" class="deliver-links">${[['assure','验收表'],['pilot','72 小时试点'],['process','交付流程'],['data','数据与权限'],['modes','采购与交接'],['budget','投入测算'],['booking','预约沟通']].map(([k,t])=>`<a href="${route(k)}">${t}</a>`).join('')}</nav>
  ${inspection(p)}
- <section class="section pilot" id="pilot"><div class="pilot-head"><div>${label('72 HOURS','诊断与原型')}<h2>72 小时，先交一个可验证的原型</h2><p>${x?'围绕「'+esc(x.output)+'」先选一组样本。'+esc(x.materials[0])+'，留一部分给验收人员。':'选一份反复填的表，或一张常被退回的工单。适合能安排一位负责人、提供脱敏样本和人工答案的团队。'}</p>
- <p>双方确认范围、样本和验收人后才起算。资料不全就列缺口。生产接入、正式上线与费用另行约定。</p><div class="link-group"><a class="btn accent" href="${specialize('#diagnosis',state.source)}">生成试点简报</a><button data-procurement class="inline">保存沟通清单</button></div></div>
- <figure class="story-art"><img src="./assets/industry/packaging.webp" alt="生产线上的瓦楞纸板，行业参考"><span>行业摄影 · 瓦楞纸板输送线</span></figure></div>
- <div class="day-grid">${days.map(([time,t,s,out],i)=>`<article><small>${time}</small><h3>${t}</h3><p>${s}</p><div><b>交付</b>${out}</div><p class="signoff"><b>${commitment[i][0]}</b>${commitment[i][1]}</p></article>`).join('')}</div>
- <p class="mini">参加人和时间为建议安排，准备样本与独立试用另计。样本不足或流程不明确时，先列出资料缺口。</p></section>
- <section class="section guarantee" id="process"><div><div>${label('HANDOVER','七步交付')}<h2>让一线同事能接手。</h2></div>
- <p>示例验收口径　同一批 20 张单中预留 5 张已知错单。若识别 4 张，错单检出率为 4 ÷ 5。再分别核对其余 15 张正常单的误报和总复核时间。实际阈值由双方约定。</p></div>
- <div>${process.map(([key,t,s],i)=>`<details class="folder"${i===0?' open':''}><summary><small>0${i+1}　/　${key}</small>${t}</summary><p>${s}</p></details>`).join('')}</div></section>
- <section class="section guarantee" id="data"><div>${label('DATA','数据与权限')}<h2>每份资料都有边界。</h2><p>试点前先定谁能读、能转发什么、结束后怎么处理。国文官网的演示没有接入客户生产系统。打开四份初诊单，核对业务同事和工程师各自收到什么。</p><a class="inline gh-proof-link" href="#project?name=intake">看初诊单交接实测 ↗</a></div>
- <div class="data-list">${protections.map(([t,s])=>row(t,s)).join('')}</div></section>
- <section class="section" id="modes"><div class="heading"><div>${label('ENGAGEMENT','合作方式')}<h2>按准备程度选合作方式。</h2></div><p>先对齐材料、交付范围和验收人。涉及模型用量、接口、部署和后续维护的成本，分别确认。</p></div>
- <div class="day-grid">${cooperation.map(([t,k,s])=>`<article><small>${k}</small><h3>${t}</h3><p>${s}</p></article>`).join('')}</div></section>
- ${budget(state,open)}
- <section class="section guarantee purchase"><div>${label('PURCHASING','采购前核对')}<h2>费用、签收与退出</h2><p>在首轮讨论里确认要谁参与、双方各自投入什么，以及试点结束后保留哪些成果。</p><button class="inline" data-procurement>下载试点沟通清单</button></div><div class="data-list">${procurement.map(v=>row(...v)).join('')}</div></section>
+ <section class="pass-how">${sampleCount()}${assuranceHeader(route)}</section>
+ <section class="deliver-part" id="pilot"><div class="part-head"><h2>72 小时，先交一个<span>可验证的原型</span></h2><div><p>${x?'围绕「'+esc(x.output)+'」先选一组样本。'+esc(x.materials[0])+'，留一部分给验收人员。':'选一份反复填的表，或一张常被退回的工单。适合能安排一位负责人、提供脱敏样本和人工答案的团队。'}双方确认范围、样本和验收人后才起算，资料不全就列缺口。</p>
+ <div class="link-group"><a class="btn accent" href="${specialize('#diagnosis',state.source)}">先估首期预算</a><button type="button" data-procurement class="inline">保存沟通清单</button></div></div></div>
+ ${dayStrip(days.map(([time,t,s,out],i)=>[time.replace(' h',''),t,s,[['交付',out],['参加',commitment[i][0]],['确认',commitment[i][1]]]]))}
+ <p class="part-note">参加人和时间为建议安排，准备样本与独立试用另计。生产接入、正式上线与费用另行约定。</p></section>
+ <section class="deliver-part"><div class="part-head"><h2><span>签约前，</span><span>先谈清这几件事</span></h2></div>
+ ${term('process','让一线同事能接手','从走查到移交，一共七步',`<ol class="seven">${process.map(([key,t,s])=>`<li><h4>${key}<b>${t}</b></h4><p>${s}</p></li>`).join('')}</ol>`)}
+ ${term('data','每份资料都有边界','样本、权限、审批和退出',`<p>试点前先定谁能读、能转发什么、结束后怎么处理。国文官网的演示没有接入客户生产系统。打开四份初诊单，核对业务同事和工程师各自收到什么。</p><a class="inline gh-proof-link" href="#project?name=intake">看初诊单交接实测</a>${facts(protections)}`)}
+ ${term('modes','按准备程度选合作方式','单流程验证、项目交付、持续共建',`<p>先对齐材料、交付范围和验收人。涉及模型用量、接口、部署和后续维护的成本，分别确认。</p>${facts(cooperation.map(([t,k,s])=>[t,s,k]))}`)}
+ ${term('','费用、签收与退出','谁参加、费用怎么拆、能带走什么、什么时候停',`<p>在首轮讨论里确认要谁参与、双方各自投入什么，以及试点结束后保留哪些成果。</p><button type="button" class="inline" data-procurement>下载试点沟通清单</button>${facts(procurement)}`,'modes')}</section>
+ ${budget(state)}
  ${contact.html}</div>`
 }
 export function consult(route,p){
@@ -261,7 +256,9 @@ export function consult(route,p){
  const bind=()=>{
    if(!work){contact.bind();bindBudget(state)}
    bindInspection()
+   const leave=bindTerms($('.delivery'))
    for(const b of $$('[data-procurement]'))b.onclick=()=>work?saveText('国文-'+work.id+'-作品沟通清单.txt',workText(work,draftPlan(work))):saveText('国文信息科技-试点沟通清单.txt',requestList(state))
+   return leave
  }
- return {html:work?deliveryForWork(work,p):delivery(state,part==='budget',contact,p),title:'交付保障与合作',bind,scrollTarget:['assure','pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
+ return {html:work?deliveryForWork(work,p):delivery(state,contact,p),title:'交付保障与合作',bind,scrollTarget:['assure','pilot','data','process','modes','budget','booking'].includes(part)?'#'+part:''}
 }

@@ -16,6 +16,8 @@ export function compareCount(entry,total,hit){
  return entry.measure+'　'+x+' ÷ '+n+'　'+label
 }
 
+// The rate is what the reader came for, so it leads and the counts follow.
+const ratio=(t,a,b)=>{const [name,sum,rate]=compareCount(t,a,b).split('　');return rate?`<b>${rate}</b><span>${sum}，${esc(name)}</span>`:`<span>${name}</span>`}
 export function pilotCsv(c){
  const t=pilots[c.id],m=c.m
  const cols=['国文信息科技 · 独立模拟','研究对象','原型','样本性质','核对编号','关联依据',...m.fields.map(f=>f.label+(f.unit?'（'+f.unit+'）':'')),
@@ -42,9 +44,9 @@ export function reviewPanel(c){
   <div class="test-fraction">
    <h3>${esc(t.measure)}</h3>
    <p>用未参与配置的样本试算。先由负责人标出答案，再和原型结果核对。计数只在本页使用。</p>
-   <label>分母　${esc(t.total)}<input data-count="total" type="text" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="待填写"></label>
-   <label>分子　${esc(t.hit)}<input data-count="hit" type="text" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="待填写"></label>
-   <div class="ratio-result" role="status">${compareCount(t)}</div>
+   <div class="cells"><label class="cell"><span>${esc(t.total)}，作分母</span><input data-count="total" type="text" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="待填写"></label>
+   <label class="cell"><span>${esc(t.hit)}，作分子</span><input data-count="hit" type="text" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="待填写"></label></div>
+   <div class="ratio-result" role="status">${ratio(t)}</div>
    <button class="inline" data-csv-pilot>${icon('save',17)}下载验收表 CSV</button>
    <p class="mini">表内有三条虚构样例与五行空白留样，样例不计入统计。还要单独看误报、漏报和复核时间。</p>
   </div>
@@ -54,7 +56,7 @@ export function bindPilot(c){
  const zone=$('[data-review]')
  if(!zone)return
  zone.addEventListener('input',()=>{
-  $('.ratio-result',zone).textContent=compareCount(pilots[c.id],$('[data-count=total]',zone).value,$('[data-count=hit]',zone).value)
+  $('.ratio-result',zone).innerHTML=ratio(pilots[c.id],$('[data-count=total]',zone).value,$('[data-count=hit]',zone).value)
  })
  $('[data-csv-pilot]',zone).onclick=()=>saveText(c.id+'-'+c.brand+'-试点验收空表.csv',pilotCsv(c),'text/csv')
 }

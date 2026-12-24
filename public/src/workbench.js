@@ -1,6 +1,7 @@
 import {$,$$,icon,esc,saveText,formRows,overlay,caseUrl,diagUrl,art} from './common.js'
 import {evaluate} from './solutions/schema.js'
 import {plate} from './figures.js'
+import {stamp} from './ply/parts.js'
 
 const sampleNames=['原始来件','补齐示例','异常复测']
 const layouts={draw:'参数预览',compare:'差异对照',lookup:'资料匹配',timeline:'条件核查'}
@@ -29,7 +30,7 @@ export function workbench(c){
    <div class="edit-grid">${m.fields.map(f=>inputField(f,f.start)).join('')}</div>
    <p class="edit-hint">可直接修改字段。${m.n===22?'每行填写一个位号和型号。':'使用虚构样本，请勿填入敏感资料。'}</p></div>
    <div class="chart-pane"><div class="pane-title"><h3>${layouts[c.type]}</h3><button class="small-button" data-expand>${icon('zoom',15)}放大</button></div>
-    <div class="live-chart"></div><div class="result-rows"></div></div>
+    <div class="live-chart"></div><div class="bench-rows"></div></div>
    <div class="decision-pane"><div class="pane-title"><h3>${esc(c.output)}</h3></div>
     <div class="computed" role="status" aria-live="polite"></div>
     <label class="review-label">复核备注<input data-note type="text" maxlength="160" placeholder="可选，随工单导出"></label>
@@ -43,7 +44,8 @@ export function workbench(c){
 export function bindBench(c,box=$('[data-bench]')){
  if(!box)return
  const m=c.m,get=s=>$(s,box),all=s=>$$(s,box)
- let state={...m.samples[0]},result,decision='',sample=0
+ let state={...m.samples[0]},result,decision='',sample=0,passed
+ const first=new Map(evaluate(m,m.samples[0]).rows)
  const note=get('[data-note]')
  function stateText(){
   get('.review-state').textContent=decision==='return'?'模拟退回，尚未发送消息。':decision==='send'?'已标记交人工复核，仅此页有效。':result.ok?'可以移交，请保留人工签核。':'请先修正异常，再交人工复核。'
@@ -56,10 +58,14 @@ export function bindBench(c,box=$('[data-bench]')){
   get('.mobile-bench span').textContent=result.ok?'可交复核':result.issues.length+' 项待处理'
   all('[data-sample]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.sample)===sample)))
   get('.live-chart').innerHTML=plate(c,result)
-  get('.result-rows').innerHTML=formRows(result.rows)
+  get('.bench-rows').innerHTML=formRows(result.rows)
+  // What the visitor has changed since the slip came in is written in pen.
+  all('.bench-rows .pairs>div').forEach((el,i)=>el.classList.toggle('is-written',first.get(result.rows[i][0])!==result.rows[i][1]))
   get('.computed').innerHTML=`<div class="signal">${icon(result.ok?'check':'alert')}${result.ok?'规则通过，待复核':result.issues.length+' 项待处理'}</div>
     ${result.issues.length?`<ul>${result.issues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    <div class="paper-note"><b>${[14,35,37].includes(c.n)?'英文回复草稿':c.n===4?'英文跟进草稿':'处理意见'}</b><p>${esc(result.draft)}</p></div>`
+    <div class="paper-note"><b>${[14,35,37].includes(c.n)?'英文回复草稿':c.n===4?'英文跟进草稿':'处理意见'}</b><p>${esc(result.draft)}</p></div>${result.ok?stamp('规则通过','仍需人工复核').replace('role="img"','aria-hidden="true"'):''}`
+  if(result.ok&&passed===false)get('.computed .stamp').classList.add('is-new')
+  passed=result.ok
   get('[data-action="send"]').disabled=!result.ok
   get('[data-ticket]').disabled=!!result.invalid
   stateText()
@@ -84,7 +90,7 @@ export function bindBench(c,box=$('[data-bench]')){
   if(data.action){if(data.action==='send'&&!result.ok)return;decision=data.action;stateText()}
   if('ticket' in data&&!result.invalid)saveText(c.id+'-'+c.output+'-模拟工单.txt',ticket(c,state,result,decision,note.value))
   if('replay' in data)showReplay(c)
-  if('expand' in data)overlay(`<section class="full-plate"><header><h2>${m.title} · 模拟图示</h2><button data-close aria-label="关闭大图">${icon('close',24)}</button></header>${plate(c,result)}<p>${esc(m.method)}</p></section>`)
+  if('expand' in data)overlay(`<section class="full-plate"><header><h2>${m.title}，模拟图示</h2><button data-close aria-label="关闭大图">${icon('close',24)}</button></header>${plate(c,result)}<p>${esc(m.method)}</p></section>`)
  })
  draw()
 }
@@ -97,13 +103,13 @@ export function showReplay(c){
   ['交接',m.path[4],evaluate(m,m.samples[1]).draft+' '+c.review,1]]
  let i=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
  const modal=overlay(`<section class="cinema" aria-label="流程演示">
- <header><div><b>${m.title}</b><span>${c.brand} · 独立模拟</span></div><button data-close aria-label="结束演示">${icon('close',25)}</button></header>
+ <header><div><b>${m.title}</b><span>${c.brand}，独立模拟</span></div><button data-close aria-label="结束演示">${icon('close',25)}</button></header>
  <div class="scene" aria-live="polite"></div><div class="seek"><button class="play" aria-label="暂停"></button><div>${scenes.map(([name],i)=>`<button data-step="${i}">${name}</button>`).join('')}</div></div>
  <div class="track"><i></i></div><div class="end-replay"><span>演示固定样本，当前修改不会丢失。</span>${$('[data-bench="'+c.id+'"]')?'<button data-close>回到工作台</button>':'<a class="inline" href="'+caseUrl(c.id)+'">查看完整方案</a>'}</div></section>`,()=>{clearTimeout(timer)})
  const draw=()=>{
   clearTimeout(timer)
   const [,title,descr,k]=scenes[i],r=evaluate(m,m.samples[k])
-  $('.scene',modal).innerHTML=`<div><small>${i+1} / ${scenes.length}　${scenes[i][0]}</small><h2>${title}</h2><p>${esc(descr)}</p></div><div class="reveal-plate">${plate(c,r)}</div>`
+  $('.scene',modal).innerHTML=`<div><small>${scenes[i][0]}，第 ${i+1} 步，共 ${scenes.length} 步</small><h2>${title}</h2><p>${esc(descr)}</p></div><div class="reveal-plate">${plate(c,r)}</div>`
   $$('[data-step]',modal).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===i)))
   const toggle=$('.play',modal)
   toggle.innerHTML=icon(playing?'pause':i===4?'reset':'play',24)

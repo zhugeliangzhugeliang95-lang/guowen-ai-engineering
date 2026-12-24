@@ -4,57 +4,47 @@ import {sources} from './studio/sources.js'
 import {profiles} from '../data/discovery.js'
 import {measure,splitTime} from './metrics.js'
 import {esc,ext,$,$$,icon,saveText} from './common.js'
-import {sectionTag,consultUrl} from './offer-ui.js'
+import {consultUrl} from './offer-ui.js'
 import {duration,rangeText} from '../data/offers.js'
 import {photos} from '../data/photography.js'
 import {edition,sampleBatch} from './products/index.js'
 import {manifest} from './products/schedules.js'
-const anchor=(key,text)=>`<button data-chapter="${key}">${text}</button>`
+import {caseNo} from './field-story.js'
 const slot=(k,t)=>`<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`
 const weak=url=>/^(www\.)?(asealogistics\.com|dgjzjc\.com\.cn)$/.test(new URL(url).hostname)
 const src=s=>`<li>${weak(s.url)?`<span>${esc(s.title)} · 直连受限，参考原站索引</span>`:ext(s.url,s.title)}<p>${esc(s.detail)}</p></li>`
+// The company behind the exercise, and the questions we would ask on a first visit.
 export function reading(c){
- const d=profiles[c.id],m=measure(c)
- return `<nav aria-label="案例目录" class="chapter-nav">${anchor('profile','企业背景')+anchor('case-transfer','交接场景')+anchor('solution-flow','方案架构')+anchor('results','样本实测')+anchor('suitable','收益与预算')+anchor('try-one','单条试用')}</nav>
- <details class="source-fold"><summary>企业背景与岗位访谈 <span>查看来源和模拟问答 ${icon('plus',18)}</span></summary>
- <section class="fieldnotes" id="profile">
-  <div class="field-context"><div>${sectionTag('Business context')}<h2>${esc(c.name)}</h2><p>${esc(d.profile)}</p>
-   <div class="org-visit">${icon('book',19)}${ext(d.gallery.url,d.gallery.title)}</div>
-   <details class="citation-panel"><summary>核对公开资料 · ${d.sources.length} 条</summary>${c.access?'<p>'+esc(c.access)+'</p>':''}<ul>${d.sources.map(src).join('')}</ul></details>
-  </div><dl>${slot('公开规模',d.scale)+slot('组织与业务线索',d.staff)}<div><dt>研究边界</dt><dd>企业背景来自公开资料。访谈由国文模拟，原型使用虚构样本，未接入该企业系统。</dd></div></dl></div>
-  <div class="sim-panel" id="conversation"><div class="sim-intro">
-    ${sectionTag('Simulated interviews')}<h2>如果去现场，先问什么</h2><p>${esc(d.entry)}</p><small>岗位情境推演，非员工原话。</small>
-   </div><div class="talk-track">
-    <div class="talk-tabs" role="group" aria-label="选择访谈岗位">${d.talks.map((t,i)=>`<button type="button" data-role="${i}" aria-pressed="${!i}">${esc(t.role)}</button>`).join('')}</div>
-    <div class="talk-live" aria-live="polite">${d.talks.map((t,i)=>`<section data-dialogue="${i}" ${i?'hidden':''}>
-     <span>国文工程师</span><h3>${esc(t.ask)}</h3>
-     <span>${esc(t.role)} · 模拟回答</span><p>${esc(t.answer)}</p>
-     <div class="decision"><span>对应设计</span><p>${esc(t.decision)}</p></div>
-     <button class="inline" data-next-role="${(i+1)%d.talks.length}">${i+1<d.talks.length?'下一岗 · '+esc(d.talks[i+1].role):'回到首访'}</button>
+ const d=profiles[c.id]
+ return `<details class="jf-fold"><summary><span>企业背景与岗位访谈</span><small>公开资料和模拟问答</small>${icon('plus',20)}</summary>
+ <section class="jf-notes" id="profile">
+  <div class="jf-org"><div><h3>${esc(c.name)}</h3><p>${esc(d.profile)}</p>
+   <details class="jf-cite"><summary>核对公开资料，${d.sources.length} 条</summary>${c.access?'<p>'+esc(c.access)+'</p>':''}<ul>${d.sources.map(src).join('')}</ul></details>
+  </div><dl class="jf-list">${slot('公开规模',d.scale)+slot('组织与业务线索',d.staff)}<div><dt>研究边界</dt><dd>企业背景来自公开资料。访谈由国文模拟，原型使用虚构样本，未接入该企业系统。</dd></div></dl></div>
+  <div class="jf-talk" id="conversation"><div>
+    <h3>如果去现场，先问什么</h3><p>${esc(d.entry)}</p><small>岗位情境推演，非员工原话。</small>
+    <div class="jf-roles" role="group" aria-label="选择访谈岗位">${d.talks.map((t,i)=>`<button type="button" data-role="${i}" aria-pressed="${!i}">${esc(t.role)}</button>`).join('')}</div>
+   </div><div aria-live="polite">${d.talks.map((t,i)=>`<section class="jf-qa" data-dialogue="${i}" ${i?'hidden':''}>
+     <small>国文工程师</small><h4>${esc(t.ask)}</h4>
+     <small>${esc(t.role)}，模拟回答</small><p>${esc(t.answer)}</p>
+     <p class="jf-decision"><b>对应设计</b>${esc(t.decision)}</p>
+     <button class="inline" data-next-role="${(i+1)%d.talks.length}">${i+1<d.talks.length?'下一岗，'+esc(d.talks[i+1].role):'回到首访'}</button>
     </section>`).join('')}</div>
-   </div>
   </div>
- </section>
- </details>
- <section id="solution-flow" class="field-arch">
-  <div class="block-heading"><div>${sectionTag('Solution architecture')}<h2>${esc(c.title)}</h2></div><p>${esc(c.m.method)}</p></div>
-  <div class="arch-track">${[['业务输入',c.m.path[0]],['整理与校验',c.m.path[1]],['规则引擎',c.m.path[2]],['人工决策',c.m.path[3]],['交付文件',c.output]].map(([k,v],i)=>`<div>${icon(['sheet','layers','scan','check','save'][i],24)}<small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
-  <div class="flow-boundary"><span>当前原型 · 本机规则运行</span><span>试点可接入 · <a class="inline" href="#solutions?solution=${m.offer.id}">${m.offer.name}</a></span></div>
-  <p class="arch-owner">${esc(c.review)}</p>
- </section>`
+ </section></details>`
 }
 export function fit(c,calculator){
  const {unit,before,after,offer:o}=measure(c),d=profiles[c.id]
- return `<section class="wrap fit-project" id="suitable">
- <div class="block-heading"><div>${sectionTag('Pilot & budget')}<h2>适合您的企业吗？</h2></div><p>这里估算“${unit}”这条业务流程的实施费用。仅定制互动作品可单独<a class="inline" href="#solutions?work=${c.id}">测算作品预算</a>。</p></div>
- <div class="fit-content">
-  <div class="fit-method"><p class="budget-module">${o.name}</p>
-   <div class="fit-number"><div><small>配套流程参考预算</small><b>${rangeText(o.range)}</b></div><div><small>实施周期</small><b>${duration(o.weeks)}</b></div></div>
-   <p>${o.scope}${o.limit}</p><a href="#solutions?solution=${o.id}" class="inline">查看估价范围与交付清单</a>
-   <dl>${slot('试点与推广',d.pilot)+slot('暂停与回退',d.risk)+slot('验收指标',c.m.test)}</dl>
-   <a class="btn accent" data-book-case href="${consultUrl(c.id,'','form')}">预约同款方案演示与报价</a>
+ return `<section class="wrap jf-fit" id="suitable">
+ <header><h2>适合您的企业吗？</h2><p>这里估算“${unit}”这条业务流程的实施费用。仅定制互动作品可单独<a class="inline" href="#solutions?work=${c.id}">测算作品预算</a>。</p></header>
+ <div class="jf-fit-in">
+  <div class="slip jf-quote"><div class="jf-quote-top"><h3>首期试点</h3><span class="slip-no">${caseNo(c)}</span></div>
+   <dl class="jf-cells"><div><dt>参考预算</dt><dd>${rangeText(o.range)}</dd></div><div><dt>实施周期</dt><dd>${duration(o.weeks)}</dd></div></dl>
+   <h4>${o.name}</h4><p>${o.scope}${o.limit}</p>
+   <details class="jf-terms"><summary>试点、暂停和验收怎么约定${icon('plus',18)}</summary><dl class="jf-list">${slot('试点与推广',d.pilot)+slot('暂停与回退',d.risk)+slot('验收指标',c.m.test)}</dl></details>
+   <div class="link-group"><a class="btn accent" data-book-case href="${consultUrl(c.id,'','form')}">预约同款方案演示与报价</a><a href="#solutions?solution=${o.id}" class="inline">查看估价范围与交付清单</a></div>
   </div>
-  <div class="fit-calc"><div class="before-after"><span>单次工时假设 · 含复核</span>${splitTime(before,after)}</div>${calculator}</div>
+  <div class="fit-calc"><p class="before-after"><small>单次工时假设，含复核</small>${splitTime(before,after)}</p>${calculator}</div>
  </div>
  </section>`
 }

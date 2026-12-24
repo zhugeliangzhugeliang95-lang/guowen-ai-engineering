@@ -9,8 +9,7 @@ import {topic} from '../public/src/topics.js'
 import {research} from '../public/src/research.js'
 const file=name=>readFile(new URL('../public/'+name,import.meta.url))
 const self=research(new URLSearchParams('type=own')).html
-assert.equal((self.match(/class="in-house project-entry"/g)||[]).length,2)
-assert(self.includes('#project?name=intake')&&self.includes('intake-check.webp'))
+for(const name of ['intake','field','gfd'])assert(self.includes('#project?name='+name)&&self.includes('data-mine="'+name+'"'),name)
 assert.equal(topic('project',new URLSearchParams('name=intake')),'solution=agents')
 const web=intake().html,portable=intake(true).html
 for(const ext of ['html','pdf'])assert(web.includes('href="./intake.'+ext+'" download='))

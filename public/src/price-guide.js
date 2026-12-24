@@ -43,7 +43,7 @@ function plusRows(m){
  return m.possible.map(([title,lo,hi,week])=>[title+(title.includes('系统')?'（'+stack.slice(0,2).join('、')+'）':'（按规模预留）'),m.narrow?'未计入':'+'+lo+'–'+hi+' 万元',m.narrow?'暂缓':'上限 +'+week+' 周'])
 }
 export function priceRows(m){
- const rows=[[m.product.short+'基础范围',rangeText(m.product.range),duration(m.product.weeks)],...plusRows(m),[m.narrow?'首期 · 精简验证':'首期合计',rangeText(m.amount),duration(m.weeks)]]
+ const rows=[[m.product.short+(/[A-Za-z]$/.test(m.product.short)?' ':'')+'基础范围',rangeText(m.product.range),duration(m.product.weeks)],...plusRows(m),[m.narrow?'首期，精简验证':'首期合计',rangeText(m.amount),duration(m.weeks)]]
  return `<table class="quote-lines"><caption>费用怎么算</caption><thead><tr><th scope="col">项目</th><th scope="col">人民币</th><th scope="col">工期</th></tr></thead><tbody>${rows.map(([k,t,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(t)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="fee-note">${m.possible.length?(m.narrow?'保留基础权限和异常检查，未计入的工作可在二期另议。':'增项可与基础工作并行，只上调工期上限。'):'此次按基础范围估算，没有额外增项。'}${esc(m.boundary)}</p>`
 }
 export function priceNote(m){
@@ -66,18 +66,18 @@ export function decisionPath(m){
  <div><b>是　→　交接</b><p>${ok}</p></div>
  <div><b>否　→　暂停复核</b><p>${stop}</p></div></div></section>`
 }
-export const pricingStyles=`.quote-lines{width:100%;border-collapse:collapse;color:#243b5a;font:inherit;font-size:.94em;font-variant-numeric:tabular-nums;line-height:1.45;margin-top:20px;break-inside:avoid}
-.quote-lines caption{color:#153154;text-align:left;font-weight:650;font-size:1.06em;padding-bottom:9px}
-.quote-lines :is(th,td){text-align:left;font-weight:450;padding:10px 7px 10px 0;border-bottom:1px solid #c4d5e8;vertical-align:middle}
+export const pricingStyles=`.quote-lines{width:100%;border-collapse:collapse;color:#1b1d55;font:inherit;font-size:.94em;font-variant-numeric:tabular-nums;line-height:1.45;margin-top:20px;break-inside:avoid}
+.quote-lines caption{color:#1b1d55;text-align:left;font-weight:650;font-size:1.06em;padding-bottom:9px}
+.quote-lines :is(th,td){text-align:left;font-weight:450;padding:10px 7px 10px 0;border-bottom:1px solid #1b1d5526;vertical-align:middle}
 .quote-lines tr>:nth-child(n+2){text-align:right}
-.quote-lines thead th{color:#405d7c;font-size:.92em}
-.quote-lines tbody tr:last-child :is(th,td){color:#0a489e;font-weight:650}
-p.fee-note{font-size:.91em;color:#3e526f;margin:12px 0 18px;line-height:1.6}
+.quote-lines thead th{color:#46498a;font-size:.92em}
+.quote-lines tbody tr:last-child :is(th,td){color:#2340d9;font-weight:650}
+p.fee-note{font-size:.91em;color:#46498a;margin:12px 0 18px;line-height:1.6}
 @media(max-width:520px){.quote-lines{font-size:.85em}.quote-lines :is(th,td){padding-right:3px}.quote-lines tr>:first-child{width:43%}}
 .path-check{padding-top:14px;margin-bottom:16px;break-inside:avoid}
 .path-check h3{font-size:1.1em;line-height:1.5;margin-bottom:10px}
 .path-check>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.path-check>div>div{border-top:2px solid #317eae;padding:10px 0}.path-check>div>div:last-child{border-color:#985618}
+.path-check>div>div{border-top:2px solid #1b1d55;padding:10px 0}.path-check>div>div:last-child{border-color:#d3302a}
 .path-check b{color:#134884}.path-check>div>div:last-child b{color:#8c4712}
 @media(max-width:530px){.path-check>div{grid-template-columns:1fr}}
 @media print{.map-flow li{padding:9px 14px}.path-check{margin-bottom:0}.quote-lines{margin-top:8px}.quote-lines :is(th,td){padding-block:4px}.quote-lines caption{padding-bottom:3px}p.fee-note{margin:8px 0}}`

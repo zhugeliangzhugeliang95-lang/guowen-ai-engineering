@@ -2,6 +2,7 @@ import {$,$$,icon,esc,rememberPage} from './common.js'
 import {home,bindHome,navFooter} from './home.js'
 import {refreshLinks,topic} from './topics.js'
 import {findCase} from './models.js'
+import {stamp} from './ply/parts.js'
 const main=$('#main'),header=$('.head'),menu=$('#menu'),mobile=$('#mobile'),quick=$('.quick'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
 $('#footer').innerHTML=navFooter()
 mobile.innerHTML=$('.main-nav').innerHTML+'<a href="#cases">按行业查案例</a><a href="#solutions">范围与预算</a><a href="#demo">工具演示</a><a href="#films">演示短片</a><a href="#cases?type=sample">轻量样板</a><a href="#cases?view=refs">作品与来源</a><a href="#delivery?part=booking">申请沟通</a>'
@@ -22,7 +23,8 @@ function scrollState(){
  if(location.hash===pageKey)scrollPos.set(pageKey,y)
 }
 window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scrollState)}},{passive:true})
-const errorPage=()=>`<section class="wrap section"><h1>没有找到这个页面</h1><p class="lead">可以回到方案库，按企业简称或业务关键词查找。</p><div class="link-group" style="margin-top:28px"><a class="btn" href="#cases">查看方案库</a><a href="#home" class="inline">首页</a></div></section>`
+const typed=()=>{let h=location.hash;try{h=decodeURIComponent(h)}catch{}return h.length>60?h.slice(0,60)+'…':h}
+const errorPage=()=>`<section class="wrap section lost"><div class="slip"><h1>没有找到这个页面</h1><p>地址可能写错了，也可能页面已经换了位置。<br>可以按企业简称或业务关键词，到案例里再找一次。</p><dl><dt>您打开的地址</dt><dd>${esc(typed())}</dd></dl>${stamp('查无此页')}<div class="link-group"><a class="btn accent" href="#cases">查找案例</a><a href="#home" class="inline">回到首页</a></div></div></section>`
 let request=0,currentTarget,disconnect
 async function render(restore=false){
  let id=++request
@@ -66,7 +68,7 @@ async function render(restore=false){
     const work=$('[data-mount-work]',main)
     if(work)work.dataset.wanted='1'
    }
-   x.bindDetail(c)
+   return x.bindDetail(c)
   };title=c.brand+' · '+(route==='demo'?c.m.title:x.caseTitle(c));if(route==='cases'&&p.get('part')==='work')scrollTarget='#work-model'}
  }else if(route==='cases'){
   if(p.get('view')==='sets'){

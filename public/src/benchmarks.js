@@ -1,44 +1,52 @@
-import {$,$$,opt,esc,ext,icon,saveText,csvValue,rememberPage} from './common.js'
+import {$,$$,esc,ext,icon,saveText,csvValue,rememberPage} from './common.js'
 import {libraryGlobal,deep,groupsGlobal,evidenceGlobal,researchTable} from '../data/global.js'
 import {offers,byOffer} from '../data/offers.js'
-import {sectionTag} from './offer-ui.js'
 import {findCase} from './models.js'
+import {plyOf,tear} from './ply/parts.js'
+const chip=id=>`<i class="of-chip ply-${plyOf[id]}"></i>`
+const rowsOf=list=>`<dl>${list.map(([k,t])=>`<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`
 export function benchmarks(p){
  const rows=libraryGlobal
  const selected=p.get('company')
- const choices=`<div class="priority-tabs">${rows.slice(0,8).map((r,i)=>`<button type="button" data-bench="${i}" aria-pressed="${!i}">${esc(r.name)}</button>`).join('')}</div>`
+ const initial=Math.max(0,deep.findIndex((_,i)=>rows[i].name===selected))
+ // What the company published stays on the left of the tear line, what we make of it on the right.
  const panel=i=>{
   const r=rows[i],d=deep[i],c=findCase(d[4]),e=evidenceGlobal[i]
-  return `<div class="focus-signal">${sectionTag(groupsGlobal[r.group])}<h2>${esc(r.name)}</h2><p>${esc(r.signal)}</p>
-  <div class="source-links">${ext(r.link,'查看原文')}${r.ref&&r.ref!==r.link?ext(r.ref,'补充资料'):''}</div>
-  <div class="published-example"><small>第三方披露　/　${esc(e.name)}</small><strong>${esc(e.number)}</strong><p>${esc(e.what)}</p><p>${esc(e.limit)}</p>${ext(e.url,'核对案例原文')}</div></div>
-  <div class="focus-method"><h3>${d[0]}</h3><p>${d[1]}</p>
-  <dl>${[['交付方法',r.method],['定价方式',r.price],['国文试点设计',d[2]],['验收追问',d[3]]].map(([k,t])=>`<div><dt>${k}</dt><dd>${t}</dd></div>`).join('')}</dl>
-  <a class="inline" href="#cases?case=${d[4]}">操作国文原型 · ${c.m.title}</a></div>`
+  return `<header><h2>${esc(r.name)}</h2><p><span>研究领域：${groupsGlobal[r.group]}</span><span>${chip(r.offer)}关联能力：${byOffer(r.offer).short}</span></p></header>
+  <div class="of-theirs"><h3>对方公开说的</h3><p class="of-signal">${esc(r.signal)}</p>${rowsOf([['交付方法',r.method],['定价方式',r.price]])}
+  <div class="of-proof"><small>第三方披露，${esc(e.name)}</small><strong>${esc(e.number)}</strong><p>${esc(e.what)}</p><p>${esc(e.limit)}</p></div>
+  <div class="link-group">${ext(e.url,'核对案例原文')}${ext(r.link,'查看原文')}${r.ref&&r.ref!==r.link?ext(r.ref,'补充资料'):''}</div></div>
+  <div class="of-ours"><h3>国文怎么看</h3><p class="of-signal">${d[0]}</p><p>${d[1]}</p>${rowsOf([['国文试点设计',d[2]],['验收追问',d[3]]])}
+  <a class="btn accent" href="#cases?case=${d[4]}">操作国文原型：${c.m.title}</a><small>独立研究，不代表与该公司合作或获其背书。</small></div>`
  }
- const initial=Math.max(0,deep.findIndex((_,i)=>rows[i].name===selected))
- const search=`<form class="bench-form"><label>搜索<input type="search" name="search" placeholder="公司、产品或问题" maxlength="60" value="${esc(p.get('search'))}"></label><label>研究领域<select name="discipline"><option value="">全部领域</option>${groupsGlobal.map((g,i)=>opt(String(i),g,p.get('discipline'))).join('')}</select></label>
- <label>关联能力<select name="module"><option value="">全部能力</option>${offers.map(o=>opt(o.id,o.short,p.get('module'))).join('')}</select></label><button type="button" class="inline" data-clear>重置</button></form>`
+ const pick=(name,list)=>list.map(([v,label,mark=''])=>`<label><input type="radio" name="${name}" value="${v}"${(p.get(name)||'')===v?' checked':''}><span>${mark}${label}</span></label>`).join('')
+ const search=`<form class="bench-form of-sieve"><label class="of-look"><span>搜索</span><input type="search" name="search" placeholder="公司、产品或问题" maxlength="60" value="${esc(p.get('search'))}"></label>
+ <fieldset><legend>研究领域</legend>${pick('discipline',[['','全部领域'],...groupsGlobal.map((g,i)=>[String(i),g])])}</fieldset>
+ <fieldset><legend>关联能力</legend>${pick('module',[['','全部能力'],...offers.map(o=>[o.id,o.short,chip(o.id)])])}</fieldset>
+ <div class="of-tools"><button type="button" class="btn ghost thin" data-clear>重置</button><button type="button" class="inline" data-export>下载 40 家对比表</button></div></form>`
+ const line=r=>`<details class="of-line"><summary><b>${r.name}</b><span>${esc(r.signal)}</span><em>${chip(r.offer)}${byOffer(r.offer).short}</em>${icon('plus',18)}</summary>
+  <div>${rowsOf([['页面结构',r.nav],['定价方式',r.price],['交付方法',r.method],['国文可以怎样做',r.apply]])}
+  <div class="link-group">${ext(r.link,'研究来源')+((r.ref&&r.ref!==r.link)?ext(r.ref,'更多依据'):'')}<a class="inline" href="#solutions?solution=${r.offer}">查看国文方案</a></div></div></details>`
  const results=q=>{
   const parts=(q.get('search')||'').trim().toLowerCase().split(/\s+/)
   const list=rows.filter(r=>(!q.get('discipline')||q.get('discipline')===String(r.group))&&(!byOffer(q.get('module'))||q.get('module')===r.offer)&&parts.every(x=>[r.name,r.nav,r.signal,r.method,r.apply,r.price,byOffer(r.offer).name].join(' ').toLowerCase().includes(x)))
-  return `<p role="status">找到 ${list.length} 家</p>`+list.map(r=>`<details class="insight"><summary><b>${r.name}</b><span>${groupsGlobal[r.group]}</span><span>${byOffer(r.offer).short}</span>${icon('plus',20)}</summary>
-  <dl>${[['定位语或页面标题',r.signal],['页面结构',r.nav],['定价方式',r.price],['交付方法',r.method],['国文可以怎样做',r.apply]].map(([key,text])=>`<div><dt>${key}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
-  <div class="source-links">${ext(r.link,'研究来源')+((r.ref&&r.ref!==r.link)?ext(r.ref,'更多依据'):'')}<a class="inline" href="#solutions?solution=${r.offer}">查看国文方案</a></div></details>`).join('')+(list.length?'':'<p class="empty">换一个关键词，或重置筛选条件。</p>')
+  return `<p role="status">找到 ${list.length} 家</p>`+(list.length?'<p class="of-key">公司名后面，是对方网页上的定位语或页面标题。</p>':'')+groupsGlobal.map((g,i)=>[g,list.filter(r=>r.group===i)]).filter(([,l])=>l.length).map(([g,l])=>`<section><h3>${g}<span>${l.length} 家</span></h3>${l.map(line).join('')}</section>`).join('')+(list.length?'':'<p class="empty">换一个关键词，或重置筛选条件。</p>')
  }
- return {title:'全球对标研究库',html:`<section class="wrap insights-main">${sectionTag('Research')}<h1>全球对标研究库</h1>
- <p class="lead">40 家公司的产品表达、定价方式与交付路径。八家重点研究从采购问题出发，配有国文独立开发的试验场景。</p>
- ${choices}<div class="bench-panel" aria-live="polite">${panel(initial)}</div>
- <div class="block-heading" id="index-global"><h2>全部研究</h2><button type="button" class="inline" data-export>下载 40 家对比表</button></div>
- <p>2026 年 12 月整理。厂商标价以对应页面和合同为准。所列机构为独立研究对象，不代表合作或背书。</p>
- ${search}<div id="global-list">${results(p)}</div></section>`,scrollTarget:p.get('module')||p.get('search')||p.get('discipline')?'#index-global':'',bind(){
-  const f=$('.bench-form'),pick=(i,update)=>{
-   $$('[data-bench]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.bench)===i)))
-   $('.bench-panel').innerHTML=panel(i)
-   if(update){p.set('company',rows[i].name);rememberPage('#benchmarks?'+p)}
-  }
-  pick(initial,false)
-  $$('[data-bench]').forEach(b=>b.onclick=()=>pick(+b.dataset.bench,true))
+ return {title:'全球对标研究库',html:`<section class="wrap of-lib"><header><h1>全球对标研究库</h1>
+ <div><p>40 家公司怎么介绍产品、怎么定价、怎么交付。其中八家做了细读，各配一个国文独立开发的试验场景。</p><small>2026 年 12 月整理。厂商标价以对应页面和合同为准。所列机构为独立研究对象，不代表合作或背书。</small></div></header>
+ <div class="of-read"><div class="of-names" role="group" aria-label="八家细读">${rows.slice(0,8).map((r,i)=>`<button type="button" data-bench="${i}" aria-pressed="${i===initial}">${chip(r.offer)}${esc(r.name)}</button>`).join('')}</div>
+ <div class="of-hold" aria-live="polite"><article class="slip of-study ply-${plyOf[rows[initial].offer]}">${panel(initial)}</article></div></div></section>
+ <section class="fde-sheet of-ledger" id="index-global"><div class="wrap"><div class="of-side"><h2>全部研究</h2>${search}</div><div id="global-list">${results(p)}</div></div></section>`,scrollTarget:p.get('module')||p.get('search')||p.get('discipline')?'#index-global':'',bind(){
+  const f=$('.bench-form'),sheet=$('.of-study')
+  let at=initial
+  $$('[data-bench]').forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.bench
+   if(i===at)return
+   const back=i<at;at=i
+   $$('[data-bench]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)))
+   tear(sheet,()=>{sheet.className='slip of-study ply-'+plyOf[rows[i].offer];sheet.innerHTML=panel(i)},{back})
+   p.set('company',rows[i].name);rememberPage('#benchmarks?'+p)
+  })
   const rerun=()=>{
    for(const [k,v] of new FormData(f))if(v.trim())p.set(k,v.trim());else p.delete(k)
    $('#global-list').innerHTML=results(p)
@@ -46,7 +54,7 @@ export function benchmarks(p){
   }
   f.oninput=e=>{if(!e.isComposing)rerun()};f.oncompositionend=rerun
   f.onsubmit=e=>{e.preventDefault();rerun()}
-  $('[data-clear]',f).onclick=()=>{$$('input,select',f).forEach(item=>item.value='');rerun();$('input',f).focus()}
+  $('[data-clear]',f).onclick=()=>{$('input[type=search]',f).value='';$$('input[value=""]',f).forEach(n=>{if(n.type==='radio')n.checked=true});rerun();$('input',f).focus()}
   $('[data-export]').onclick=()=>saveText('国文信息科技-全球40家对标研究.csv',researchTable().map(row=>row.map(csvValue).join(',')).join('\r\n'),'text/csv')
  }}
 }

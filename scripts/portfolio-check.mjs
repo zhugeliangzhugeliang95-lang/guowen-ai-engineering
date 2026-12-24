@@ -9,7 +9,7 @@ import {handoffs} from '../public/data/handoffs.js'
 import {piece} from '../public/src/studio/selection.js'
 import {sources} from '../public/src/studio/sources.js'
 import {workPlan,briefText} from '../public/src/studio/estimate.js'
-import {opener,comparePilot,pilotLog} from '../public/src/field-story.js'
+import {opener,comparePilot} from '../public/src/field-story.js'
 import {acceptanceFor,verdict,reportFor} from '../public/src/acceptance.js'
 import {readSelection,selectionTag} from '../public/data/selection.js'
 import {labOutput} from '../public/src/capability-labs.js'
@@ -17,6 +17,7 @@ import {checks} from '../public/data/decision.js'
 import {batchLog,batchStats} from '../public/src/test-batch.js'
 import {decisionPath} from '../public/src/price-guide.js'
 import {recommend} from '../public/src/recommend.js'
+import {detail} from '../public/src/library.js'
 import {deliveryForWork} from '../public/src/studio/delivery.js'
 const file=f=>readFile(new URL('../public/'+f,import.meta.url))
 const intro=(await file('company.html')).toString()
@@ -35,8 +36,8 @@ for(const name of ['title','request','found','design','next','kpi','before','aft
 }
 for(const c of projects){
  const id=c.id,w=piece(c),s=stories[id],m=workPlan(c),context=handoffs[id]
- const markup=opener(c,'#cases')+pilotLog(c)
- assert(markup.includes(s.found)&&markup.includes(s.next)&&markup.replace(/<[^>]+>/g,'').includes(context.order),id)
+ const page=detail(c),markup=opener(c,'#cases')+page,words=page.replace(/<[^>]+>/g,'')
+ for(const v of [s.request,s.found,s.design,s.next,context.order])assert(words.includes(v),id+' '+v)
  assert(!markup.includes('undefined')&&!markup.includes('NaN'))
  assert(s.before.length===4&&s.after.length===4&&s.fig.length===3&&s.kpi.split('／').length===2)
  assert(sources[id].fact&&sources[id].title&&sources[id].url.startsWith('http'))
