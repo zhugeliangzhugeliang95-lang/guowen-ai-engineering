@@ -68,10 +68,10 @@ body[data-page=home] .partners h2{font-size:1rem;color:var(--ink);white-space:no
 /* The films play on the sheets themselves. */
 body[data-page] .show{color:var(--ink);background:var(--desk)}
 .show-layer{overflow:hidden}
-.show:is(.show-home,.show-ability) .show-layer{box-shadow:0 0 60px #1b1d5540}
-.show:is(.show-home,.show-ability) .show-layer:before,.show:is(.show-home,.show-ability) .show-layer:after,.fde-sheet:before,.fde-sheet:after,.cta-band:before,.cta-band:after,.show-delivery:before,.show-delivery:after{content:'';position:absolute;z-index:1;top:0;bottom:0;width:42px;background:radial-gradient(circle,#1b1d552e 5.500px,transparent 6.200px) 50% 8px/42px 38px repeat-y}
-.show:is(.show-home,.show-ability) .show-layer:before,.fde-sheet:before,.cta-band:before,.show-delivery:before{left:0;border-right:1.5px dashed #1b1d5547}
-.show:is(.show-home,.show-ability) .show-layer:after,.fde-sheet:after,.cta-band:after,.show-delivery:after{right:0;border-left:1.5px dashed #1b1d5547}
+.show:is(.show-home,.show-ability) .show-layer{box-shadow:0 20px 54px #1b1d5529}
+.show-delivery:before,.show-delivery:after{content:'';position:absolute;z-index:1;top:0;bottom:0;width:28px;background:radial-gradient(circle,#1b1d5524 4px,transparent 4.6px) 50% 8px/28px 30px repeat-y}
+.show-delivery:before{left:0;border-right:1px dashed #1b1d5533}
+.show-delivery:after{right:0;border-left:1px dashed #1b1d5533}
 body[data-page] .show-head p{color:var(--muted)}
 body[data-page=show] #main :is(p,li,small){text-wrap:pretty}
 body[data-page] .show-cue{color:var(--ink);font-family:var(--face);font-weight:600;letter-spacing:0}
@@ -114,8 +114,8 @@ body[data-page=home] .showcase-grid .impact:first-child h3{font-size:clamp(1.4re
 body[data-page=home] .live-more{margin-top:8px;font-size:1.06rem;color:var(--muted)}
 body[data-page=home] .live-caption p{color:var(--pen);font-weight:600}
 body[data-page=home] .show-preview{background:#fff}
-/* The pilot lies on one long sheet instead of in a box. */
-.fde-sheet{position:relative;background:#fff;overflow:clip}
+/* The pilot lies on one long sheet instead of in a box: quiet studio paper without full-bleed printer holes. */
+.fde-sheet{position:relative;background:#fff;overflow:clip;border-block:1px solid #1b1d551c}
 body[data-page=home] .show-clip{background:none;border-radius:0}
 /* The enquiry is itself a slip to fill in. */
 body[data-page=home] .diag-home{background:none;border:0}
@@ -138,7 +138,7 @@ body[data-page=home] .option-chip input:checked+span{background:var(--ink);borde
 @keyframes stamp{from{opacity:0;transform:rotate(-3deg) scale(1.7)}60%{opacity:1;transform:rotate(-9deg) scale(.95)}}
 .origin{width:fit-content;font-size:.94rem;font-weight:600;color:var(--muted);line-height:1.5}.origin+:is(h1,h2){margin-top:12px}
 /* The band above the footer is the next sheet waiting to be written on. */
-body[data-page] .cta-band{position:relative;background:var(--ply-3);color:var(--ink)}
+body[data-page] .cta-band{position:relative;background:var(--ply-3);color:var(--ink);border-top:1.5px solid #1b1d5529}
 body[data-page] .cta-strip{min-height:220px;padding:48px 0}
 body[data-page] .cta-strip h2{word-break:keep-all;font-size:clamp(1.9rem,3.4vw,3.9rem)}
 body[data-page] .cta-strip p{color:#35377a}

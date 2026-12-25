@@ -26,6 +26,7 @@ import {setPhrases} from './ply/phrase.js'
 import {productFile} from './products/index.js'
 import {pilots} from '../data/pilots.js'
 import {reviewPanel,bindPilot,reviewText} from './pilot.js'
+import {libraryProofStrip} from './verified-proofs.js'
 export const selector=(name,text,items,cur,all=true)=>`<label class="lb-field"><span>${text}</span><select name="${name}">${all?opt('','全部'+text,cur):''}${items.map(([k,n])=>opt(k,n,cur)).join('')}</select></label>`
 export const finder=(p,placeholder)=>`<label class="lb-search"><span class="sr-only">关键词</span>${icon('search',20)}<input type="search" name="q" maxlength="80" value="${esc(p.get('q')||'')}" placeholder="${esc(placeholder)}"></label>`
 export function updateParams(q){
@@ -99,6 +100,7 @@ export function library(p){
  return `<div class="lb-page">${shelfHead('field','行业案例',`<p>40 个行业场景，80 件可运行的作品。<br>企业背景来自公开资料，岗位和订单为模拟。 <button type="button" class="inline" data-real aria-expanded="false" aria-controls="real-note">资料说明</button></p>
  <div class="lb-intro-links"><button type="button" data-brief-film aria-haspopup="dialog">${icon('play',15)}65 秒看四个案例</button><a class="inline" href="#show?part=works">连续播放 40 件作品</a></div>`)}
  <div class="wrap lb-real" id="real-note" hidden><p>可交互 Demo 是国文用公开资料做的行业原型，访谈和业务样本均为模拟。自研项目展示内部使用场景。标杆架构复刻以第三方已公开的做法为参考。只有取得客户验收材料和披露授权的项目才会标为实战交付。</p></div>
+ ${libraryProofStrip()}
  <form class="lb-form" data-open="${open}"><input type="hidden" name="format" value="${esc(kind)}">
   <div class="wrap lb-index"><div class="lb-tabs" role="group" aria-label="按作品类型选择">${formats.map(([k,t])=>`<button data-kind="${k}" type="button" aria-pressed="${kind===k}">${kindName(t)}<span>${projects.filter(c=>!k||piece(c).kind===k).length}</span></button>`).join('')}</div>
   <div class="lb-find">${finder(p,'搜企业、工序或作品')}<button type="button" class="lb-toggle" aria-expanded="${open}" aria-controls="more-filters">筛选${icon(open?'minus':'plus',16)}</button></div></div>

@@ -17,7 +17,8 @@ export async function POST(request:Request) {
     const f=JSON.parse(raw)
     const clean=(v:unknown,n:number)=>typeof v==="string" && v.trim().length<=n && !/[\u0000-\u001f\u007f<>]/.test(v)?v.trim():""
     const org=clean(f.org,64),contact=clean(f.contact,24),channel=clean(f.channel,100),key=clean(f.key,36)
-    if(!org||!contact||!/^(\+?[\d -]{7,22}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(channel)||(!channel.includes("@")&&channel.replace(/\D/g,'').length<7)||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/i.test(key)||f.consent!==true||f.website) return reply(400,{error:"请核对企业、称呼和联系方式，并同意用于本次联系。"})
+    const validContact=/^(\+?[\d -]{7,22}|[^\s@]+@[^\s@]+\.[^\s@]+|[a-zA-Z][a-zA-Z0-9_-]{5,23})$/.test(channel)&&(channel.includes("@")||/^[a-zA-Z]/.test(channel)||channel.replace(/\D/g,'').length>=7)
+    if(!org||!contact||!validContact||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/i.test(key)||f.consent!==true||f.website) return reply(400,{error:"请核对企业、称呼和联系方式（手机、微信或邮箱），并同意用于本次联系。"})
     if(!["trade","manufacturing","retail","service","chain","other"].includes(f.industry)||!["micro","small","medium","large"].includes(f.scale)||!["quote","knowledge","docs","support","workflow","ledger"].includes(f.pain)||!["工作日上午","工作日下午","均可"].includes(f.window)||typeof f.caseId!=='string'||(!catalog.has(f.caseId)&&!/^work:gw-(?:0[1-9]|[1-3]\d|40):[01]{3}$/.test(f.caseId))) return reply(400,{error:"请检查选项后重试。"})
     const id='GW-'+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase()
     const db=env.DB

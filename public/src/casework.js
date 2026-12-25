@@ -61,7 +61,13 @@ export function papers(c,folds){
   <div class="jf-origin"><figure><button data-zoom="./assets/${photo.file}" aria-label="放大行业照片，${esc(photo.caption)}"><img loading="lazy" src="./assets/${photo.file}" style="${framingStyle(c)}" alt="${esc(photo.caption)}，行业实拍" width="960" height="860"></button><figcaption>行业实拍，${esc(photo.caption)}</figcaption></figure>
    <div><h2>这一单的来路</h2><h3>${esc(c.name)}</h3>${sourceNote(c)}
     <div class="jf-send"><h3>发给同事一起看</h3><p>手机简报讲解配套流程。互动版把两件作品、样本、岗位访谈和两张验收表装进一个网页，下载后可以离线操作。</p>
-     <div class="link-group"><a class="btn dark" href="./briefs/${c.id}.pdf" download="国文信息科技-${c.brand}业务研究-${c.m.title}.pdf" data-case-pdf>${icon('save',18)}手机阅读版 PDF</a><button type="button" class="inline" data-sendable>下载互动版案例</button></div><p data-saved role="status"></p></div>
+     <div class="link-group"><a class="btn dark" href="./briefs/${c.id}.pdf" download="国文信息科技-${c.brand}业务研究-${c.m.title}.pdf" data-case-pdf>${icon('save',18)}手机阅读版 PDF</a><button type="button" class="inline" data-sendable>下载互动版案例</button></div>
+     <div class="jf-share-bar">
+      <button type="button" class="inline" data-share-case="${c.id}">${icon('copy',16)}复制本案独立分享链接（含微信预览卡片）</button>
+      <button type="button" class="inline" data-quick-connect="${c.id}">拿我的 3 张旧单试跑同款流程 →</button>
+      <span class="jf-share-status" data-share-msg role="status"></span>
+     </div>
+     <p data-saved role="status"></p></div>
    </div></div>
   <div class="jf-folds">${reading(c)}${folds}</div>
  </div></section>`
